@@ -78,7 +78,7 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-wamd { background: #0891b2; color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3); }
+    .btn-wamd { background: #0284c7; color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
     .btn-wamd:hover { background: #0369a1; }
 
     .account-menu { position: relative; }
@@ -174,7 +174,7 @@
     .plan-card.selected { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15,118,110,0.15); transform: translateY(-2px); }
     .plan-price { font-size: 22px; font-weight: 800; color: var(--primary); margin: 8px 0; }
     
-    .instruction-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+    .instruction-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
     
     .reassurance-msg {
       background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
@@ -221,7 +221,8 @@
             <button onclick="setView('my-ads')">إعلاناتي</button>
             <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
             <button onclick="openSubModal()">حالة الاشتراك</button>
-            <button class="btn-wamd" onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
+            <!-- خيار الدعم الفني المنظم تحت حالة الاشتراك -->
+            <button onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
             <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
           </div>
@@ -351,7 +352,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         <div>
           <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
-          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل مع الدعم الفني.
+          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل عبر ومض.
         </div>
       </div>
 
@@ -373,17 +374,18 @@
         </div>
       </div>
 
-      <div class="instruction-box" style="border-color: #0d9488; background-color: #f0fdfa;">
-        <div style="display: flex; align-items: center; gap: 8px; color: #0f766e; font-weight: bold; margin-bottom: 8px;">
-          <span>⚡ خطوات الاشتراك والتفعيل الآمن:</span>
+      <!-- الزر مستعيد لوظيفته الأساسية للتواصل السريع والآمن -->
+      <div class="instruction-box" style="border-color: #0284c7; background-color: #f0f9ff;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #0369a1; font-weight: bold; margin-bottom: 8px;">
+          <span>⚡ خطوات الاشتراك الأسرع عبر ومض:</span>
         </div>
         <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
           1. اختر الباقة المناسبة (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
-          2. اضغط على زر التواصل أدناه للتحدث مع الدعم الفني وإتمام التحويل.<br>
-          3. بعد إتمام التحويل، سيُزودك الدفتر برقم مرجع العمليات الخاص بك لإدخاله أدناه وتأكيد الطلب.
+          2. اضغط على الزر أدناه للتحويل الفوري عبر خدمة "ومض" وتأكيد رقم الحوالة.<br>
+          3. بعد إتمام التحويل، أدخل رقم المرجع أدناه لتأكيد طلبك.
         </p>
         <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactPrivateSupport()">
-          💬 تواصل مع الدعم الفني وتأكيد الاشتراك ⚡
+          💬 اضغط هنا للتحويل عبر ومض (96552523284) ⚡
         </button>
       </div>
 
