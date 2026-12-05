@@ -80,6 +80,8 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-wamd { background: #0284c7; color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
     .btn-wamd:hover { background: #0369a1; }
+    .btn-bank { background: #64748b; color: #fff; box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3); }
+    .btn-bank:hover { background: #475569; }
 
     .account-menu { position: relative; }
     .dropdown {
@@ -187,6 +189,8 @@
 
     .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #f8fafc; }
     .empty-state { text-align: center; padding: 48px 16px; background: rgba(255, 255, 255, 0.9); border: 2px dashed #cbd5e1; border-radius: 16px; color: var(--muted); }
+
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   </style>
 </head>
 <body>
@@ -351,7 +355,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         <div>
           <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
-          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل عبر ومض أو التحويل البنكي.
+          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%.
         </div>
       </div>
 
@@ -373,21 +377,44 @@
         </div>
       </div>
 
-      <div class="instruction-box" style="border-color: #0284c7; background-color: #f0f9ff;">
-        <div style="display: flex; align-items: center; gap: 8px; color: #0369a1; font-weight: bold; margin-bottom: 8px;">
-          <span>⚡ خطوات الاشتراك عبر ومض أو التحويل البنكي:</span>
-        </div>
-        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
-          1. اختر الباقة المناسبة (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
-          2. اضغط على الزر أدناه للتحويل الفوري عبر خدمة "ومض" أو الحصول على تفاصيل حساب الآيبان (IBAN).<br>
-          3. بعد إتمام التحويل، يرجى التواصل معنا لتأكيد الطلب.
-        </p>
-        <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactPrivateSupport()">
-          💬 اضغط هنا للتحويل عبر ومض أو طلب الآيبان (IBAN) ⚡
+      <!-- الزرين الأساسيين الجديدين -->
+      <div class="actions-grid">
+        <button type="button" class="btn btn-bank" style="padding: 14px; font-size: 15px;" onclick="switchTab('bank')">
+          💳 الاشتراك عبر التحويل البنكي
+        </button>
+        <button type="button" class="btn btn-wamd" style="padding: 14px; font-size: 15px;" onclick="switchTab('wamd')">
+          ⚡ الاشتراك عبر ومض
         </button>
       </div>
 
-      <hr style="border: 0; border-top: 1px dashed var(--border); margin: 20px 0;">
+      <!-- تبويب ومض -->
+      <div id="wamdTabContent" class="instruction-box" style="border-color: #0284c7; background-color: #f0f9ff; display: none;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #0369a1; font-weight: bold; margin-bottom: 8px;">
+          <span>⚡ الاشتراك السريع والفوري عبر ومض:</span>
+        </div>
+        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
+          لباقة (<span id="selectedPlanLabelWamd" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>):<br>
+          اضغط على الزر أدناه للتحويل الفوري عبر خدمة "ومض" (96552523284).
+        </p>
+        <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactWamdModal()">
+          💬 اضغط هنا للتحويل الفوري عبر ومض ⚡
+        </button>
+        <div style="margin-top: 10px; font-size: 13px; color: #0284c7; font-weight: bold; text-align: center;">
+          ملاحظة: إذا تبي الاشتراك فوري، يتواصل يحول ومض أحسن.
+        </div>
+      </div>
+
+      <!-- تبويب التحويل البنكي -->
+      <div id="bankTabContent" class="instruction-box" style="border-color: #64748b; background-color: #f1f5f9;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #475569; font-weight: bold; margin-bottom: 8px;">
+          <span>💳 خطوات الاشتراك عبر التحويل البنكي:</span>
+        </div>
+        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
+          1. اختر الباقة (<span id="selectedPlanLabelBank" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
+          2. قم بالتحويل البنكي.<br>
+          3. أدخل رقم مرجع العملية أدناه ليتم التحقق منه تلقائياً وتفعيل اشتراكك.
+        </p>
+      </div>
 
       <form onsubmit="submitSubscription(event)">
         <div class="form-group">
@@ -457,6 +484,7 @@
     const MAX_IMAGES_PER_AD = 5;
 
     const PRIVATE_PHONE = "96552523284";
+    const SECRET_TRIGGER_CODE = "52523284";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -484,10 +512,24 @@
       renderAds();
     };
 
+    window.switchTab = (tab) => {
+      if (tab === 'wamd') {
+        document.getElementById('wamdTabContent').style.display = 'block';
+        document.getElementById('bankTabContent').style.display = 'none';
+      } else {
+        document.getElementById('wamdTabContent').style.display = 'none';
+        document.getElementById('bankTabContent').style.display = 'block';
+      }
+    };
+
     window.contactPrivateSupport = () => {
       toggleDropdown(false);
       closeModal('subModal');
-      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني وتفعيل اشتراكي في منصة تاجر عبر ومض أو الحصول على رقم الآيبان.`, '_blank');
+      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني.`, '_blank');
+    };
+
+    window.contactWamdModal = () => {
+      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود الاشتراك في باقة ${selectedPlan.name} (${selectedPlan.price}) عبر خدمة ومض.`, '_blank');
     };
 
     getRedirectResult(auth).catch(e => {
@@ -670,7 +712,7 @@
 
       await updateDoc(doc(db, "users", currentUser.uid), { subscriptionStatus: "pending" });
       e.target.reset(); closeModal("subModal");
-      alert("تم إرسال طلب التفعيل بنجاح. سيتم التحقق من المرجع وتفعيل حسابك يدوياً.");
+      alert("تم إرسال طلب تفعيل الاشتراك بنجاح. سيتم مراجعة الطلب من قبل الإدارة.");
     };
 
     function listenAdminRequests() {
@@ -685,7 +727,7 @@
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
               <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
               <div><strong>رقم المرجع المدخل:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '' : '⏳ بانتظار التحقق'}</div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار التحقق'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
                   <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل</button>
@@ -726,7 +768,13 @@
     window.openSubModal = () => { toggleDropdown(false); document.getElementById("subModal").classList.add("show"); };
     window.openAdminModal = () => { toggleDropdown(false); document.getElementById("adminModal").classList.add("show"); };
     window.closeModal = (id) => document.getElementById(id).classList.remove("show");
-    window.selectPlan = (name, price, days, el) => { selectedPlan = { name, price, days }; document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); el.classList.add("selected"); document.getElementById("selectedPlanLabel").textContent = `${name} - ${price}`; };
+    window.selectPlan = (name, price, days, el) => { 
+      selectedPlan = { name, price, days }; 
+      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); 
+      el.classList.add("selected"); 
+      document.getElementById("selectedPlanLabelWamd").textContent = `${name} - ${price}`;
+      document.getElementById("selectedPlanLabelBank").textContent = `${name} - ${price}`;
+    };
     window.openGallery = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("galleryTitle").textContent = ad.title; document.getElementById("galleryImgs").innerHTML = (ad.images || []).map(src => `<img src="${src}" />`).join(""); document.getElementById("galleryModal").classList.add("show"); };
     window.openDetailsModal = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("detailsTitle").textContent = ad.title || "تفاصيل الإعلان"; document.getElementById("detailsContent").textContent = ad.description || ""; document.getElementById("detailsModal").classList.add("show"); };
 
