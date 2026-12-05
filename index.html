@@ -1126,19 +1126,26 @@
     }
 
     // دوال الواجهة والنوافذ
-    window.loginWithGoogle = () => signInWithPopup(auth, provider).catch(e => alert("تعذر تسجيل الدخول: " + e.message));
-    window.logoutUser = () => { signOut(auth); toggleDropdown(false); setView("home"); };
-    window.toggleDropdown = (force) => {
-      const el = document.getElementById("accountDropdown");
-      if (typeof force === "boolean") el.classList.toggle("show", force);
-      else el.classList.toggle("show");
+     // معالجة العودة من تسجيل الدخول عبر إعادة التوجيه
+    getRedirectResult(auth).catch(e => {
+      if (e.code !== 'auth/popup-closed-by-user') {
+        alert("خطأ في تسجيل الدخول: " + e.message);
+      }
+    });
+
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+          await signInWithRedirect(auth, provider);
+        } else if (e.code === 'auth/unauthorized-domain') {
+          alert("يجب إضافة رابط الموقع tajerstore-kuwait.github.io في إعدادات Firebase Authentication > Authorized domains.");
+        } else if (e.code !== 'auth/popup-closed-by-user') {
+          alert("تعذر تسجيل الدخول: " + e.message);
+        }
+      }
     };
-    window.setView = (view) => { currentView = view; toggleDropdown(false); renderAds(); };
-    window.openNewAdModal = () => {
-      if (!currentUser) return alert("يرجى تسجيل الدخول بحساب Google أولاً.");
-      if (!canUserPublish()) {
-        openSubModal();
-        return alert("لقد استنفدت إعلاناتك الـ 5 المجانية! يرجى اختيار باقة اشتراك للاستمرار في النشر.");
       }
       document.getElementById("newAdModal").classList.add("show");
     };
