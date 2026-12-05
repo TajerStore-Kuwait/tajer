@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
-  <meta name="google-site-verification" content="UEq3DnF5GTEw4KCMIpdrubuTSsVRzBpaeU_P9VLKHfk" />
   <title>تاجر | منصة الإعلانات التجارية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,14 +21,14 @@
     }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
 
-    /* خلفية متدرجة متحركة بألوان فاتحة مبهجة بعيدة عن الأسود */
     body {
       margin: 0;
       color: var(--text);
       min-height: 100vh;
       background: linear-gradient(-45deg, #ffffff, #ccfbf1, #e0f2fe, #fef3c7, #f0fdfa);
       background-size: 400% 400%;
-      animation: bgGradientFlow 14s ease infinite;
+      /* حركة أسرع وأكثر حيوية */
+      animation: bgGradientFlow 6s ease infinite;
     }
 
     @keyframes bgGradientFlow {
@@ -38,9 +37,8 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* الهيدر */
     header {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -48,76 +46,30 @@
       z-index: 50;
       padding: 12px 20px;
     }
-    .nav-wrap {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-    }
+    .nav-wrap { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, #0f766e, #115e59);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
-      border: 1.5px solid #f59e0b;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25); border: 1.5px solid #f59e0b; flex-shrink: 0;
     }
     .brand-text {
       background: linear-gradient(135deg, #0f766e, #115e59);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 27px; font-weight: 800; letter-spacing: -0.5px;
     }
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      max-width: 450px;
-      display: flex;
-      gap: 6px;
-    }
+    .search-box { flex: 1; min-width: 220px; max-width: 450px; display: flex; gap: 6px; }
     .search-box input {
-      width: 100%;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
-      background: #ffffff;
+      width: 100%; padding: 9px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 14px; outline: none; background: #ffffff;
     }
     .search-box input:focus { border-color: var(--primary); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: none;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: none; padding: 9px 15px; border-radius: 10px; font-weight: 700;
+      font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex;
+      align-items: center; gap: 6px; justify-content: center;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -127,295 +79,116 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
 
-    /* القائمة المنسدلة للحساب */
     .account-menu { position: relative; }
     .dropdown {
-      position: absolute;
-      left: 0;
-      top: 46px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      min-width: 210px;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      z-index: 100;
+      position: absolute; left: 0; top: 46px; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08); min-width: 210px;
+      display: none; flex-direction: column; overflow: hidden; z-index: 100;
     }
     .dropdown.show { display: flex; }
     .dropdown button {
-      background: none;
-      border: none;
-      text-align: right;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 1px solid #f1f5f9;
+      background: none; border: none; text-align: right; padding: 11px 16px;
+      font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f1f5f9;
     }
     .dropdown button:hover { background: #f8fafc; color: var(--primary); }
 
-    /* الحاوية الرئيسية */
     .container { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
 
-    /* شريط حالة الاشتراك */
     .sub-banner {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.18);
+      background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; box-shadow: 0 6px 18px rgba(15, 118, 110, 0.18);
     }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .badge-active { background: #dcfce7; color: #166534; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .badge-free { background: #e0f2fe; color: #0369a1; }
     .badge-expired { background: #fee2e2; color: #991b1b; }
 
-    /* شريط التصنيفات */
     .categories-bar {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 10px 0 18px;
-      justify-content: flex-start;
-      scrollbar-width: none;
+      display: flex; gap: 10px; overflow-x: auto; padding: 10px 0 18px;
+      justify-content: flex-start; scrollbar-width: none;
     }
     .categories-bar::-webkit-scrollbar { display: none; }
     .cat-btn {
-      padding: 8px 18px;
-      border-radius: 20px;
-      border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.92);
-      color: #334155;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.2s;
+      padding: 8px 18px; border-radius: 20px; border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92); color: #334155; font-weight: 700;
+      font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
     .cat-btn:hover { background: #ffffff; transform: translateY(-1px); }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الأقسام */
-    .section-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 20px 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .ads-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
+    .section-title { font-size: 20px; font-weight: 800; margin: 20px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    
+    /* تنسيق كارت الإعلان المحدث */
     .ad-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: 0.2s;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-    .ad-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.1); }
-    .ad-img-wrap {
-      position: relative;
-      height: 200px;
-      background: #e2e8f0;
-      cursor: pointer;
-    }
+    .ad-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12); }
+    .ad-img-wrap { position: relative; height: 200px; background: #e2e8f0; cursor: pointer; }
     .ad-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .img-count {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(15,23,42,0.75);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-    }
-    .cat-tag {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: var(--primary);
-      color: #fff;
-      padding: 2px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .like-btn {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255,255,255,0.92);
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .ad-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
-
-    /* وسائل التواصل تحت الصورة مباشرة وفوق الوصف */
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .contact-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .img-count { position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.75); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; }
+    .cat-tag { position: absolute; bottom: 8px; left: 8px; background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .like-btn { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.92); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    
+    .ad-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .contact-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .contact-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
     .pill-phone { background: #e0f2fe; color: #0369a1; }
     .pill-wa { background: #dcfce7; color: #15803d; }
     .pill-ig { background: #fce7f3; color: #be185d; }
 
-    .ad-title { font-size: 17px; font-weight: 800; margin: 0 0 4px; }
-    .ad-price { color: var(--primary); font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+    .ad-header-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .ad-title { font-size: 18px; font-weight: 800; margin: 0; color: #0f172a; line-height: 1.4; }
+    .ad-price { background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 16px; white-space: nowrap; }
 
-    .ad-desc {
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.6;
-      margin: 0 0 12px;
-      white-space: pre-line;
-    }
-    .ad-meta {
-      margin-top: auto;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .ad-desc-preview { font-size: 14px; color: #334155; line-height: 1.6; margin: 0 0 12px; word-break: break-word; }
+    .details-btn { background: none; border: none; color: var(--primary); font-weight: 700; font-size: 14px; cursor: pointer; padding: 4px 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; }
+    .details-btn:hover { text-decoration: underline; }
 
-    /* النوافذ المنبثقة (Modals) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
+    .ad-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; backdrop-filter: blur(4px); }
     .modal-backdrop.show { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .modal-header h3 { margin: 0; font-size: 19px; }
-    .close-modal { background: none; border: none; font-size: 22px; cursor: pointer; }
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-    }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .modal-header h3 { margin: 0; font-size: 20px; color: #0f172a; }
+    .close-modal { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .close-modal:hover { background: #e2e8f0; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #334155; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; outline: none; background: #fff; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); ring: 2px solid #99f6e4; }
 
-    /* باقات الاشتراك */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .plan-card { border: 2px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .plan-card.selected { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15,118,110,0.15); }
+    .plan-price { font-size: 22px; font-weight: 800; color: var(--primary); margin: 8px 0; }
+    
+    .weyay-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+    
+    /* رسالة طمأنة بارزة */
+    .reassurance-msg {
+      background: #ecfdf5; border: 1px border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
+      margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; color: #065f46;
     }
-    .plan-card {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .plan-card.selected { border-color: var(--primary); background: #f0fdfa; }
-    .plan-price { font-size: 20px; font-weight: 800; color: var(--primary); margin: 6px 0; }
-    .weyay-box {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      line-height: 1.7;
-    }
+    .reassurance-msg svg { width: 24px; height: 24px; flex-shrink: 0; fill: #059669; }
 
-    /* معرض الصور */
-    .gallery-imgs { display: flex; flex-direction: column; gap: 10px; }
-    .gallery-imgs img { width: 100%; border-radius: 10px; }
+    .gallery-imgs { display: flex; flex-direction: column; gap: 12px; }
+    .gallery-imgs img { width: 100%; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
 
-    /* جدول لوحة المدير */
-    .admin-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-    }
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      color: var(--muted);
-    }
+    .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #f8fafc; }
+    .empty-state { text-align: center; padding: 48px 16px; background: rgba(255, 255, 255, 0.9); border: 2px dashed #cbd5e1; border-radius: 16px; color: var(--muted); }
   </style>
 </head>
 <body>
 
-  <!-- الهيدر -->
   <header>
     <div class="nav-wrap">
       <div class="brand" onclick="setView('home')">
@@ -437,11 +210,8 @@
       <div class="nav-actions">
         <button class="btn btn-primary" onclick="openNewAdModal()">+ أضف إعلان</button>
         <button class="btn btn-accent" onclick="openSubModal()">الاشتراكات</button>
-
-        <!-- زر تسجيل الدخول -->
         <button id="loginBtn" class="btn btn-outline" onclick="loginWithGoogle()">تسجيل الدخول (Google)</button>
 
-        <!-- قائمة الحساب بعد الدخول -->
         <div id="accountMenuWrap" class="account-menu" style="display:none;">
           <button class="btn btn-outline" id="userNameBtn" onclick="toggleDropdown()">حسابي ▾</button>
           <div id="accountDropdown" class="dropdown">
@@ -458,18 +228,16 @@
   </header>
 
   <div class="container">
-    <!-- بانر حالة الاشتراك -->
     <div class="sub-banner">
       <div>
-        <strong style="font-size:17px;">مرحباً بك في منصة تاجر للإعلانات التجارية في الكويت</strong>
-        <div id="subStatusText" style="font-size:13px; opacity:0.95; margin-top:4px;">
+        <strong style="font-size:18px;">مرحباً بك في منصة تاجر للإعلانات التجارية في الكويت</strong>
+        <div id="subStatusText" style="font-size:14px; opacity:0.95; margin-top:4px;">
           سجّل دخولك بحساب Google للحصول على 5 إعلانات مجانية!
         </div>
       </div>
       <div id="subBadgeWrap"></div>
     </div>
 
-    <!-- شريط التصنيفات -->
     <div class="categories-bar" id="categoriesBar">
       <button class="cat-btn active" onclick="filterByCategory('الكل', this)">الكل</button>
       <button class="cat-btn" onclick="filterByCategory('إلكترونيات', this)">إلكترونيات</button>
@@ -481,37 +249,33 @@
       <button class="cat-btn" onclick="filterByCategory('بحث عن عمل', this)">بحث عن عمل</button>
     </div>
 
-    <!-- عنوان العرض الحالي -->
     <div id="viewHeader" class="section-title" style="display:none;">
       <span id="viewTitleText"></span>
       <button class="btn btn-outline" onclick="setView('home')">العودة للرئيسية</button>
     </div>
 
-    <!-- قسم أحدث الإعلانات (خلال 7 أيام) -->
     <div id="recentSection">
       <div class="section-title">
         <span>🔥 إعلانات حديثة (آخر 7 أيام)</span>
-        <span id="recentCount" style="font-size:13px; color:var(--muted);"></span>
+        <span id="recentCount" style="font-size:14px; color:var(--muted);"></span>
       </div>
       <div id="recentAdsGrid" class="ads-grid"></div>
     </div>
 
-    <!-- قسم الإعلانات السابقة (أكثر من 7 أيام) -->
     <div id="olderSection">
       <div class="section-title">
         <span>📦 إعلانات سابقة (أكثر من 7 أيام)</span>
-        <span id="olderCount" style="font-size:13px; color:var(--muted);"></span>
+        <span id="olderCount" style="font-size:14px; color:var(--muted);"></span>
       </div>
       <div id="olderAdsGrid" class="ads-grid"></div>
     </div>
 
-    <!-- قسم إعلاناتي أو الإعجابات -->
     <div id="filteredSection" style="display:none;">
       <div id="filteredAdsGrid" class="ads-grid"></div>
     </div>
   </div>
 
-  <!-- نافذة إضافة إعلان جديد -->
+  <!-- Modal: إضافة إعلان -->
   <div id="newAdModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -540,21 +304,21 @@
           <input type="text" id="adPrice" placeholder="مثال: 250 د.ك أو حسب الاتفاق" />
         </div>
         <div class="form-group">
-          <label>صور الإعلان (الحد الأقصى 5 صور فقط) *</label>
+          <label>صور الإعلان (الحد الأقصى 5 صور) *</label>
           <input type="file" id="adImages" accept="image/*" multiple required onchange="validateImagesLimit(this)" />
-          <small style="color:var(--muted);">مسموح برفع من صورة واحدة إلى 5 صور كحد أقصى.</small>
+          <small style="color:var(--muted);">يرجى اختيار من 1 إلى 5 صور كحد أقصى.</small>
         </div>
 
-        <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:13px;">
-          <div style="font-weight:800; font-size:13px; color:var(--primary); margin-bottom:8px;">
-            طرق التواصل (أدخل وسيلة واحدة على الأقل — تظهر تحت الصورة مباشرة):
+        <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+          <div style="font-weight:800; font-size:14px; color:var(--primary); margin-bottom:10px;">
+            طرق التواصل (أدخل وسيلة واحدة على الأقل):
           </div>
-          <div class="form-group" style="margin-bottom:9px;">
-            <label>رقم الهاتف (للاتصال المباشر)</label>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>رقم الهاتف</label>
             <input type="tel" id="adPhone" placeholder="مثال: 99999999" />
           </div>
-          <div class="form-group" style="margin-bottom:9px;">
-            <label>رقم واتساب أو رابط واتساب</label>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>رقم أو رابط واتساب</label>
             <input type="text" id="adWhatsapp" placeholder="مثال: 96599999999 أو https://wa.me/96599999999" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
@@ -564,20 +328,29 @@
         </div>
 
         <div class="form-group">
-          <label>تفاصيل ووصف الإعلان (يظهر أسفل أزرار التواصل) *</label>
-          <textarea id="adDesc" rows="4" required placeholder="اكتب كافة تفاصيل السلعة أو الخدمة هنا..."></textarea>
+          <label>تفاصيل ووصف الإعلان *</label>
+          <textarea id="adDesc" rows="5" required placeholder="اكتب كافة تفاصيل السلعة أو الخدمة هنا..."></textarea>
         </div>
-        <button type="submit" id="publishAdBtn" class="btn btn-primary" style="width:100%; justify-content:center;">نشر الإعلان الآن</button>
+        <button type="submit" id="publishAdBtn" class="btn btn-primary" style="width:100%; height:48px;">نشر الإعلان الآن</button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة الاشتراكات والدفع اليدوي عبر Weyay -->
+  <!-- Modal: الاشتراكات وطمأنة المستخدم -->
   <div id="subModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
         <h3>باقات الاشتراك في تاجر</h3>
         <button class="close-modal" onclick="closeModal('subModal')">×</button>
+      </div>
+
+      <!-- رسالة الطمأنة لضمان الحقوق -->
+      <div class="reassurance-msg">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <div>
+          <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
+          حوالي كل عمليات الدفع تتم يدوياً وعبر حسابات بنكية موثقة. لن يتم تفعيل الحساب أو خصم رصيدك إلا بعد مراجعة وتأكيد حوالتك من قبل الإدارة يدوياً. حقوقك محفوظة 100%.
+        </div>
       </div>
 
       <div class="plans-grid">
@@ -600,19 +373,15 @@
 
       <div class="weyay-box">
         <strong>طريقة التفعيل (تحويل يدوي عبر بنك Weyay):</strong><br>
-        1. حوّل قيمة الباقة المختارة (<span id="selectedPlanLabel">شهري - 1.50 د.ك</span>) إلى حسابنا في <strong>Weyay</strong>.<br>
-        2. أدخل <strong>رقم العملية / المرجع</strong> في الخانة بالأسفل ثم اضغط <strong>تم</strong>.<br>
-        <span style="color:#92400e; font-weight:700;">
-          "يرجى الانتظار قبول الاشتراك، المبلغ الذي أنفقته محفوظ إلى أن يتم قبول اشتراكك"
-        </span>
+        1. حوّل قيمة الباقة المختارة (<span id="selectedPlanLabel">شهري - 1.50 د.ك</span>) إلى حسابنا.<br>
+        2. أدخل **رقم المرجع / العملية** في الخانة أدناه واضغط "إرسال طلب التفعيل".
         
-        <div style="background: #fdfdfd; padding: 16px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top: 12px; text-align: right;">
-          <p style="margin: 0 0 10px 0; color: #1e293b; font-size: 15px; font-weight: bold;">تفاصيل التحويل البنكي:</p>
-          <div style="display: grid; gap: 6px; font-size: 13px; color: #334155;">
+        <div style="background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 12px;">
+          <p style="margin: 0 0 8px 0; font-weight: bold; color: #1e293b;">بيانات التحويل البنكي:</p>
+          <div style="display: grid; gap: 4px; font-size: 13px; color: #334155;">
             <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">الاسم:</span><span style="font-weight: 600; color: #0f172a;">ABDELAZIEM NADER ABDELAZIEM ABDALLA</span></div>
             <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">الآيبان:</span><span style="font-weight: 600; color: #0284c7;" dir="ltr">KW12 NBOK 0000 0000 0000 2037 4415 89</span></div>
             <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">سويفت كود:</span><span style="font-weight: 600; color: #0f172a;">NBOKKWKW</span></div>
-            <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">عنوان البنك:</span><span style="font-weight: 600; color: #0f172a;">ABDULLAH AL-AHMAD STREET, SHARQ</span></div>
           </div>
         </div>
       </div>
@@ -620,14 +389,25 @@
       <form onsubmit="submitSubscription(event)">
         <div class="form-group">
           <label>رقم عملية التحويل (Weyay Reference Number) *</label>
-          <input type="text" id="txNumber" required placeholder="أدخل رقم العملية هنا..." />
+          <input type="text" id="txNumber" required placeholder="أدخل رقم المرجع هنا..." />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">تم — إرسال طلب التفعيل</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; height:48px;">إرسال طلب التفعيل</button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة عرض كل صور الإعلان -->
+  <!-- Modal: عرض كامل تفاصيل الإعلان -->
+  <div id="detailsModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 id="detailsTitle">تفاصيل الإعلان</h3>
+        <button class="close-modal" onclick="closeModal('detailsModal')">×</button>
+      </div>
+      <div id="detailsContent" style="font-size: 16px; line-height: 1.8; color: #334155; white-space: pre-line; word-break: break-word;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: معرض الصور -->
   <div id="galleryModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -638,7 +418,7 @@
     </div>
   </div>
 
-  <!-- لوحة تحكم الإدارة (تظهر للمدير فقط) -->
+  <!-- Modal: لوحة المدير -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -649,19 +429,15 @@
     </div>
   </div>
 
-  <!-- التوقيع السفلي -->
-  <div style="background-color: rgba(255, 255, 255, 0.9); padding: 25px; text-align: center; border-radius: 12px; margin: 40px 16px 24px; border: 1px solid #e2e8f0;">
-    <p style="margin: 0 0 6px 0; font-size: 16px; font-weight: bold; color: #334155;">إصدار خاص لمنصة تاجر</p>
-    <p style="margin: 0; font-size: 14px; color: #64748b;">ملكية حصرية عبدالعظيم نادر عبدالعظيم محمود عبدلله</p>
+  <div style="background-color: rgba(255, 255, 255, 0.9); padding: 20px; text-align: center; border-radius: 12px; margin: 40px 16px 24px; border: 1px solid #e2e8f0; font-size: 14px; color: #64748b;">
+    <p style="margin: 0 0 4px 0; font-weight: bold; color: #334155;">إصدار خاص لمنصة تاجر</p>
+    إدارة وحماية الحقوق محفوظة للملكية الحصرية.
   </div>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, increment
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAKrh8lqFa6gnXTQiUq7wbnSh62D8F3YFs",
@@ -689,15 +465,13 @@
     let currentCategory = "الكل";
     let selectedPlan = { name: "شهري", price: "1.50 د.ك", days: 30 };
 
-    // التحقق من الحد الأقصى للصور (5 صور)
     window.validateImagesLimit = (input) => {
       if (input.files && input.files.length > MAX_IMAGES_PER_AD) {
-        alert(`عذراً، الحد الأقصى المسموح به هو ${MAX_IMAGES_PER_AD} صور فقط لكل إعلان.`);
+        alert(`عذراً، الحد الأقصى المسموح به هو ${MAX_IMAGES_PER_AD} صور فقط.`);
         input.value = "";
       }
     };
 
-    // تصفية حسب التصنيف
     window.filterByCategory = (category, btnEl) => {
       currentCategory = category;
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
@@ -705,7 +479,12 @@
       renderAds();
     };
 
-    // مراقبة حالة تسجيل الدخول
+    getRedirectResult(auth).catch(e => {
+      if (e.code !== 'auth/popup-closed-by-user') {
+        console.log("Redirect error:", e.message);
+      }
+    });
+
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
@@ -732,14 +511,9 @@
       const snap = await getDoc(userRef);
       if (!snap.exists()) {
         userProfile = {
-          uid: user.uid,
-          name: user.displayName || "مستخدم تاجر",
-          email: user.email || "",
-          subscriptionStatus: isAdmin ? "active" : "none",
-          planName: isAdmin ? "حساب الإدارة" : "",
-          expiresAt: isAdmin ? Date.now() + 36500 * 86400000 : 0,
-          adsPublishedCount: 0,
-          likedAds: []
+          uid: user.uid, name: user.displayName || "مستخدم تاجر", email: user.email || "",
+          subscriptionStatus: isAdmin ? "active" : "none", planName: isAdmin ? "حساب الإدارة" : "",
+          expiresAt: isAdmin ? Date.now() + 36500 * 86400000 : 0, adsPublishedCount: 0, likedAds: []
         };
         await setDoc(userRef, userProfile);
       } else {
@@ -748,10 +522,6 @@
           const userAdsCount = allAds.filter(a => a.ownerUid === user.uid).length;
           userProfile.adsPublishedCount = userAdsCount;
           await updateDoc(userRef, { adsPublishedCount: userAdsCount });
-        }
-        if (isAdmin && userProfile.subscriptionStatus !== "active") {
-          userProfile.subscriptionStatus = "active";
-          await updateDoc(userRef, { subscriptionStatus: "active" });
         }
       }
       updateSubBanner();
@@ -765,8 +535,7 @@
 
     function getRemainingFreeAds() {
       if (!userProfile) return FREE_ADS_LIMIT;
-      const used = userProfile.adsPublishedCount || 0;
-      return Math.max(0, FREE_ADS_LIMIT - used);
+      return Math.max(0, FREE_ADS_LIMIT - (userProfile.adsPublishedCount || 0));
     }
 
     function canUserPublish() {
@@ -783,36 +552,30 @@
         badgeEl.innerHTML = `<span class="badge badge-free">زائر</span>`;
         return;
       }
-
       if (hasActiveSubscription()) {
-        textEl.textContent = `اشتراكك مفعّل (${userProfile.planName || "نشط"}) — يمكنك نشر الإعلانات بلا حدود.`;
+        textEl.textContent = `اشتراكك مفعّل (${userProfile.planName || "نشط"}).`;
         badgeEl.innerHTML = `<span class="badge badge-active">اشتراك مفعّل ✓</span>`;
-        return;
-      }
-
-      const remaining = getRemainingFreeAds();
-      if (userProfile.subscriptionStatus === "pending") {
-        textEl.textContent = remaining > 0
-          ? `طلب اشتراكك قيد المراجعة — يتبقى لديك (${remaining} من 5) إعلانات مجانية حالياً.`
-          : "انتهت إعلاناتك الـ 5 المجانية، وطلب اشتراكك قيد المراجعة حالياً.";
-        badgeEl.innerHTML = `<span class="badge badge-pending">بانتظار الموافقة ⏳</span>`;
-      } else if (remaining > 0) {
-        textEl.textContent = `لديك باقة تجريبية مجانية: متبقي (${remaining} من أصل 5 إعلانات مجانية) قبل الحاجة للاشتراك.`;
-        badgeEl.innerHTML = `<span class="badge badge-free">مجاني (${remaining}/5)</span>`;
       } else {
-        textEl.textContent = "لقد استنفدت إعلاناتك الـ 5 المجانية! يرجى اختيار باقة من (الاشتراكات) للاستمرار في النشر.";
-        badgeEl.innerHTML = `<span class="badge badge-expired">انتهى المجاني — اشترك الآن</span>`;
+        const remaining = getRemainingFreeAds();
+        if (userProfile.subscriptionStatus === "pending") {
+          textEl.textContent = "طلب اشتراكك قيد المراجعة اليدوية من الإدارة.";
+          badgeEl.innerHTML = `<span class="badge badge-pending">بانتظار التأكيد ⏳</span>`;
+        } else if (remaining > 0) {
+          textEl.textContent = `متبقي لك (${remaining}/5) إعلانات مجانية.`;
+          badgeEl.innerHTML = `<span class="badge badge-free">مجاني (${remaining}/5)</span>`;
+        } else {
+          textEl.textContent = "استنفدت إعلاناتك المجانية. اشترك للاستمرار.";
+          badgeEl.innerHTML = `<span class="badge badge-expired">انتهى المجاني</span>`;
+        }
       }
     }
 
-    // الاستماع الفوري لجميع الإعلانات
     const adsQuery = query(collection(db, "ads"), orderBy("createdAt", "desc"));
     onSnapshot(adsQuery, (snapshot) => {
       allAds = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAds();
     });
 
-    // ضغط الصور
     function compressImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -826,10 +589,8 @@
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", 0.65));
           };
           img.src = e.target.result;
@@ -838,33 +599,25 @@
       });
     }
 
-    // نشر إعلان جديد
     window.submitAd = async (e) => {
       e.preventDefault();
       if (!currentUser || !userProfile) return alert("يرجى تسجيل الدخول أولاً.");
       if (!canUserPublish()) {
         closeModal("newAdModal");
         openSubModal();
-        return alert("لقد استنفدت إعلاناتك الـ 5 المجانية! يرجى الاشتراك للاستمرار في نشر الإعلانات.");
+        return alert("لقد استنفدت إعلاناتك المجانية. يرجى الاشتراك.");
       }
 
       const files = Array.from(document.getElementById("adImages").files);
-      if (files.length === 0) return alert("يرجى اختيار صورة واحدة على الأقل.");
-      if (files.length > MAX_IMAGES_PER_AD) {
-        return alert(`الحد الأقصى المسموح به هو ${MAX_IMAGES_PER_AD} صور فقط.`);
-      }
+      if (files.length === 0 || files.length > MAX_IMAGES_PER_AD) return alert("يرجى اختيار من 1 إلى 5 صور.");
 
       const phone = document.getElementById("adPhone").value.trim();
       const whatsapp = document.getElementById("adWhatsapp").value.trim();
       const instagram = document.getElementById("adInstagram").value.trim();
-
-      if (!phone && !whatsapp && !instagram) {
-        return alert("يرجى إدخال وسيلة تواصل واحدة على الأقل (رقم هاتف، واتساب، أو إنستقرام).");
-      }
+      if (!phone && !whatsapp && !instagram) return alert("يرجى إدخال وسيلة تواصل واحدة على الأقل.");
 
       const btn = document.getElementById("publishAdBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري رفع الصور ونشر الإعلان...";
+      btn.disabled = true; btn.textContent = "جاري المعالجة والنشر...";
 
       try {
         const compressedImages = [];
@@ -877,91 +630,54 @@
           category: document.getElementById("adCategory").value,
           price: document.getElementById("adPrice").value.trim(),
           images: compressedImages,
-          phone,
-          whatsapp,
-          instagram,
+          phone, whatsapp, instagram,
           description: document.getElementById("adDesc").value.trim(),
-          ownerUid: currentUser.uid,
-          ownerName: currentUser.displayName || "معلن",
+          ownerUid: currentUser.uid, ownerName: currentUser.displayName || "معلن",
           createdAt: Date.now()
         });
 
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          adsPublishedCount: increment(1)
-        });
-        userProfile.adsPublishedCount = (userProfile.adsPublishedCount || 0) + 1;
-        updateSubBanner();
-
-        e.target.reset();
-        closeModal("newAdModal");
-
-        if (!hasActiveSubscription()) {
-          const left = getRemainingFreeAds();
-          if (left > 0) {
-            alert(`تم نشر إعلانك بنجاح! متبقي لك ${left} إعلانات مجانية.`);
-          } else {
-            alert("تم نشر إعلانك الخامس والأخير مجاناً! للنشر مستقبلاً يرجى تفعيل الاشتراك.");
-          }
-        } else {
-          alert("تم نشر إعلانك بنجاح!");
-        }
+        await updateDoc(doc(db, "users", currentUser.uid), { adsPublishedCount: increment(1) });
+        e.target.reset(); closeModal("newAdModal"); alert("تم نشر إعلانك بنجاح!");
       } catch (err) {
-        alert("حدث خطأ أثناء النشر: " + err.message);
+        alert("خطأ أثناء النشر: " + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "نشر الإعلان الآن";
+        btn.disabled = false; btn.textContent = "نشر الإعلان الآن";
       }
     };
 
-    // إرسال طلب اشتراك يدوي
     window.submitSubscription = async (e) => {
       e.preventDefault();
-      if (!currentUser) return alert("يرجى تسجيل الدخول بحساب Google أولاً.");
+      if (!currentUser) return alert("يرجى تسجيل الدخول أولاً.");
       const txNumber = document.getElementById("txNumber").value.trim();
       if (!txNumber) return;
 
       await addDoc(collection(db, "subscription_requests"), {
-        uid: currentUser.uid,
-        userName: currentUser.displayName || "مستخدم",
-        userEmail: currentUser.email || "",
-        planName: selectedPlan.name,
-        planPrice: selectedPlan.price,
-        planDays: selectedPlan.days,
-        txNumber,
-        status: "pending",
-        createdAt: Date.now()
+        uid: currentUser.uid, userName: currentUser.displayName, userEmail: currentUser.email,
+        planName: selectedPlan.name, planPrice: selectedPlan.price, planDays: selectedPlan.days,
+        txNumber, status: "pending", createdAt: Date.now()
       });
 
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        subscriptionStatus: "pending"
-      });
-      userProfile.subscriptionStatus = "pending";
-      updateSubBanner();
-      e.target.reset();
-      closeModal("subModal");
-      alert("يرجى الانتظار قبول الاشتراك، المبلغ الذي أنفقته محفوظ إلى أن يتم قبول اشتراكك.");
+      await updateDoc(doc(db, "users", currentUser.uid), { subscriptionStatus: "pending" });
+      e.target.reset(); closeModal("subModal");
+      alert("تم إرسال طلبك بنجاح. سيتم مراجعة الحوالة وتفعيل اشتراكك يدوياً بواسطة الإدارة.");
     };
 
-    // الاستماع لطلبات الاشتراك في لوحة المدير
     function listenAdminRequests() {
       const q = query(collection(db, "subscription_requests"), orderBy("createdAt", "desc"));
       onSnapshot(q, (snap) => {
         const listEl = document.getElementById("adminRequestsList");
-        if (snap.empty) {
-          listEl.innerHTML = `<div class="empty-state">لا توجد طلبات اشتراك حالياً.</div>`;
-          return;
-        }
+        if (snap.empty) { listEl.innerHTML = `<div class="empty-state">لا توجد طلبات معلقة.</div>`; return; }
         listEl.innerHTML = snap.docs.map(d => {
           const r = d.data();
           return `
             <div class="admin-item">
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
-              <div><strong>الباقة:</strong> ${r.planName} — ${r.planPrice}</div>
-              <div><strong>رقم عملية Weyay:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار المراجعة'}</div>
+              <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
+              <div><strong>المرجع البنكي:</strong> <code>${r.txNumber}</code></div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? 'وض' : '⏳ بانتظار المراجعة'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
-                  <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل</button>
+                  <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل يدوياً</button>
                   <button class="btn btn-danger" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'rejected')">رفض</button>
                 </div>
               ` : ''}
@@ -974,124 +690,76 @@
     window.handleRequest = async (reqId, uid, planName, planDays, decision) => {
       await updateDoc(doc(db, "subscription_requests", reqId), { status: decision });
       if (decision === "approved") {
-        await updateDoc(doc(db, "users", uid), {
-          subscriptionStatus: "active",
-          planName,
-          expiresAt: Date.now() + planDays * 86400000
-        });
+        await updateDoc(doc(db, "users", uid), { subscriptionStatus: "active", planName, expiresAt: Date.now() + planDays * 86400000 });
       } else {
-        await updateDoc(doc(db, "users", uid), {
-          subscriptionStatus: "none"
-        });
+        await updateDoc(doc(db, "users", uid), { subscriptionStatus: "none" });
       }
-      alert(decision === "approved" ? "تم تفعيل اشتراك المستخدم بنجاح." : "تم رفض الطلب.");
+      alert("تم اتخاذ الإجراء بنجاح.");
     };
 
-    // الإعجاب بالإعلان
-    window.toggleLike = async (adId) => {
-      if (!currentUser || !userProfile) return alert("سجّل دخولك لحفظ الإعلانات المعجب بها.");
-      const liked = userProfile.likedAds || [];
-      const exists = liked.includes(adId);
-      const updated = exists ? liked.filter(id => id !== adId) : [...liked, adId];
-      userProfile.likedAds = updated;
-      await updateDoc(doc(db, "users", currentUser.uid), { likedAds: updated });
-      renderAds();
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e.code === 'auth/popup-blocked') {
+          await signInWithRedirect(auth, provider);
+        } else {
+          alert("تعذر تسجيل الدخول: " + e.message);
+        }
+      }
     };
+    window.logoutUser = () => { signOut(auth); toggleDropdown(false); setView("home"); };
+    window.toggleDropdown = (force) => { const el = document.getElementById("accountDropdown"); if (typeof force === "boolean") el.classList.toggle("show", force); else el.classList.toggle("show"); };
+    window.setView = (view) => { currentView = view; toggleDropdown(false); renderAds(); };
+    window.openNewAdModal = () => { if (!currentUser) return alert("يرجى تسجيل الدخول."); if (!canUserPublish()) { openSubModal(); return; } document.getElementById("newAdModal").classList.add("show"); };
+    window.openSubModal = () => { toggleDropdown(false); document.getElementById("subModal").classList.add("show"); };
+    window.openAdminModal = () => { toggleDropdown(false); document.getElementById("adminModal").classList.add("show"); };
+    window.closeModal = (id) => document.getElementById(id).classList.remove("show");
+    window.selectPlan = (name, price, days, el) => { selectedPlan = { name, price, days }; document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); el.classList.add("selected"); document.getElementById("selectedPlanLabel").textContent = `${name} - ${price}`; };
+    window.openGallery = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("galleryTitle").textContent = ad.title; document.getElementById("galleryImgs").innerHTML = (ad.images || []).map(src => `<img src="${src}" />`).join(""); document.getElementById("galleryModal").classList.add("show"); };
 
-    // حذف إعلان
-    window.deleteAd = async (adId) => {
-      if (!confirm("هل أنت متأكد من حذف هذا الإعلان؟")) return;
-      await deleteDoc(doc(db, "ads", adId));
-    };
+    /* فتح نافذة الوصف الكامل */
+    window.openDetailsModal = (title, desc) => { document.getElementById("detailsTitle").textContent = title; document.getElementById("detailsContent").textContent = desc; document.getElementById("detailsModal").classList.add("show"); };
 
-    // عرض الإعلانات وتصنيفها
     window.renderAds = () => {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = allAds.filter(ad => {
-        const matchesSearch = !term ||
-          (ad.title || "").toLowerCase().includes(term) ||
-          (ad.description || "").toLowerCase().includes(term);
+        const matchesSearch = !term || (ad.title || "").toLowerCase().includes(term) || (ad.description || "").toLowerCase().includes(term);
         const matchesCat = currentCategory === "الكل" || ad.category === currentCategory;
         return matchesSearch && matchesCat;
       });
 
-      const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-      const now = Date.now();
-
-      const recentSec = document.getElementById("recentSection");
-      const olderSec = document.getElementById("olderSection");
-      const filteredSec = document.getElementById("filteredSection");
-      const viewHeader = document.getElementById("viewHeader");
+      const sevenDaysMs = 7 * 24 * 60 * 60 * 1000; const now = Date.now();
+      const recentSec = document.getElementById("recentSection"), olderSec = document.getElementById("olderSection"), filteredSec = document.getElementById("filteredSection"), viewHeader = document.getElementById("viewHeader");
 
       if (currentView === "home") {
-        viewHeader.style.display = "none";
-        recentSec.style.display = "block";
-        olderSec.style.display = "block";
-        filteredSec.style.display = "none";
-
+        viewHeader.style.display = "none"; recentSec.style.display = "block"; olderSec.style.display = "block"; filteredSec.style.display = "none";
         const recentAds = filtered.filter(a => (now - (a.createdAt || now)) <= sevenDaysMs);
         const olderAds = filtered.filter(a => (now - (a.createdAt || now)) > sevenDaysMs);
-
-        document.getElementById("recentCount").textContent = `(${recentAds.length})`;
-        document.getElementById("olderCount").textContent = `(${olderAds.length})`;
-
-        document.getElementById("recentAdsGrid").innerHTML = recentAds.length
-          ? recentAds.map(buildAdCard).join("")
-          : `<div class="empty-state">لا توجد إعلانات حديثة خلال آخر 7 أيام.</div>`;
-
-        document.getElementById("olderAdsGrid").innerHTML = olderAds.length
-          ? olderAds.map(buildAdCard).join("")
-          : `<div class="empty-state">لا توجد إعلانات سابقة حالياً.</div>`;
+        document.getElementById("recentCount").textContent = `(${recentAds.length})`; document.getElementById("olderCount").textContent = `(${olderAds.length})`;
+        document.getElementById("recentAdsGrid").innerHTML = recentAds.length ? recentAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات حديثة.</div>`;
+        document.getElementById("olderAdsGrid").innerHTML = olderAds.length ? olderAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات سابقة.</div>`;
       } else {
-        viewHeader.style.display = "flex";
-        recentSec.style.display = "none";
-        olderSec.style.display = "none";
-        filteredSec.style.display = "block";
-
+        viewHeader.style.display = "flex"; recentSec.style.display = "none"; olderSec.style.display = "none"; filteredSec.style.display = "block";
         let list = [];
-        if (currentView === "my-ads") {
-          document.getElementById("viewTitleText").textContent = "📌 إعلاناتي";
-          list = filtered.filter(a => currentUser && a.ownerUid === currentUser.uid);
-        } else if (currentView === "liked-ads") {
-          document.getElementById("viewTitleText").textContent = "❤️ الإعلانات المعجب بها";
-          const likedIds = (userProfile && userProfile.likedAds) || [];
-          list = filtered.filter(a => likedIds.includes(a.id));
-        }
-
-        document.getElementById("filteredAdsGrid").innerHTML = list.length
-          ? list.map(buildAdCard).join("")
-          : `<div class="empty-state">لا توجد إعلانات في هذا القسم حالياً.</div>`;
+        if (currentView === "my-ads") { document.getElementById("viewTitleText").textContent = "📌 إعلاناتي"; list = filtered.filter(a => currentUser && a.ownerUid === currentUser.uid); }
+        else if (currentView === "liked-ads") { document.getElementById("viewTitleText").textContent = "❤️ الإعلانات المعجب بها"; const likedIds = (userProfile && userProfile.likedAds) || []; list = filtered.filter(a => likedIds.includes(a.id)); }
+        document.getElementById("filteredAdsGrid").innerHTML = list.length ? list.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات.</div>`;
       }
     };
 
-    function formatWhatsappLink(val) {
-      if (!val) return "";
-      if (val.startsWith("http://") || val.startsWith("https://")) return val;
-      const clean = val.replace(/[^0-9]/g, "");
-      return clean ? `https://wa.me/${clean}` : "";
-    }
+    window.toggleLike = async (adId) => { if (!currentUser) return alert("سجّل دخولك."); const liked = (userProfile && userProfile.likedAds) || []; const exists = liked.includes(adId); const updated = exists ? liked.filter(id => id !== adId) : [...liked, adId]; userProfile.likedAds = updated; await updateDoc(doc(db, "users", currentUser.uid), { likedAds: updated }); renderAds(); };
+    window.deleteAd = async (adId) => { if (!confirm("حذف الإعلان نهائياً؟")) return; await deleteDoc(doc(db, "ads", adId)); };
 
-    function formatInstagramLink(val) {
-      if (!val) return { href: "", label: "" };
-      if (val.startsWith("http://") || val.startsWith("https://")) {
-        return { href: val, label: "إنستقرام" };
-      }
-      const clean = val.replace(/^@/, "");
-      return { href: `https://instagram.com/${clean}`, label: `@${clean}` };
-    }
+    function formatWhatsappLink(val) { if (!val) return ""; if (val.startsWith("http://") || val.startsWith("https://")) return val; const clean = val.replace(/[^0-9]/g, ""); return clean ? `https://wa.me/${clean}` : ""; }
+    function formatInstagramLink(val) { if (!val) return { href: "", label: "" }; if (val.startsWith("http://") || val.startsWith("https://")) return { href: val, label: "إنستقرام" }; const clean = val.replace(/^@/, ""); return { href: `https://instagram.com/${clean}`, label: `@${clean}` }; }
 
     function buildAdCard(ad) {
-      const imgs = ad.images || [];
-      const firstImg = imgs[0] || "";
+      const imgs = ad.images || []; const firstImg = imgs[0] || "";
       const isLiked = userProfile && (userProfile.likedAds || []).includes(ad.id);
-      const isOwnerOrAdmin = currentUser && (
-        ad.ownerUid === currentUser.uid ||
-        (currentUser.email || "").toLowerCase() === ADMIN_EMAIL
-      );
+      const isOwnerOrAdmin = currentUser && (ad.ownerUid === currentUser.uid || (currentUser.email || "").toLowerCase() === ADMIN_EMAIL);
       const dateStr = ad.createdAt ? new Date(ad.createdAt).toLocaleDateString("ar-KW") : "";
-
-      const waHref = formatWhatsappLink(ad.whatsapp);
-      const igObj = formatInstagramLink(ad.instagram);
+      const waHref = formatWhatsappLink(ad.whatsapp); const igObj = formatInstagramLink(ad.instagram);
 
       const contactsHtml = `
         <div class="contact-strip">
@@ -1101,76 +769,35 @@
         </div>
       `;
 
+      // التعامل مع معاينة الوصف
+      const desc = ad.description || "";
+      const isLongDesc = desc.length > 120;
+      const previewDesc = isLongDesc ? desc.substring(0, 120) + "..." : desc;
+
       return `
         <div class="ad-card">
           <div class="ad-img-wrap" onclick="openGallery('${ad.id}')">
             ${firstImg ? `<img src="${firstImg}" alt="${ad.title}" />` : ""}
             <span class="img-count">📷 ${imgs.length} صور</span>
             ${ad.category ? `<span class="cat-tag">${ad.category}</span>` : ""}
-            <button class="like-btn" onclick="event.stopPropagation(); toggleLike('${ad.id}')">
-              ${isLiked ? "❤️" : "🤍"}
-            </button>
+            <button class="like-btn" onclick="event.stopPropagation(); toggleLike('${ad.id}')">${isLiked ? "❤️" : "🤍"}</button>
           </div>
           <div class="ad-body">
             ${contactsHtml}
-            <h4 class="ad-title">${ad.title}</h4>
-            ${ad.price ? `<div class="ad-price">${ad.price}</div>` : ""}
-            <p class="ad-desc">${ad.description}</p>
+            <div class="ad-header-info">
+              <h4 class="ad-title">${ad.title}</h4>
+              ${ad.price ? `<div class="ad-price">${ad.price}</div>` : ""}
+            </div>
+            <p class="ad-desc-preview">${previewDesc}</p>
+            ${isLongDesc ? `<button class="details-btn" onclick="openDetailsModal(\`${ad.title.replace(/`/g, '\\`')}\`, \`${desc.replace(/`/g, '\\`')}\`)">👁️ عرض التفاصيل كاملة</button>` : ""}
             <div class="ad-meta">
               <span>${ad.ownerName || "معلن"} • ${dateStr}</span>
-              ${isOwnerOrAdmin ? `<button class="btn btn-danger" style="padding:4px 9px; font-size:12px;" onclick="deleteAd('${ad.id}')">حذف</button>` : ""}
+              ${isOwnerOrAdmin ? `<button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteAd('${ad.id}')">حذف</button>` : ""}
             </div>
           </div>
         </div>
       `;
     }
-
-    // دوال الواجهة والنوافذ
-     // معالجة العودة من تسجيل الدخول عبر إعادة التوجيه
-    getRedirectResult(auth).catch(e => {
-      if (e.code !== 'auth/popup-closed-by-user') {
-        alert("خطأ في تسجيل الدخول: " + e.message);
-      }
-    });
-
-    window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
-          await signInWithRedirect(auth, provider);
-        } else if (e.code === 'auth/unauthorized-domain') {
-          alert("يجب إضافة رابط الموقع tajerstore-kuwait.github.io في إعدادات Firebase Authentication > Authorized domains.");
-        } else if (e.code !== 'auth/popup-closed-by-user') {
-          alert("تعذر تسجيل الدخول: " + e.message);
-        }
-      }
-    };
-      }
-      document.getElementById("newAdModal").classList.add("show");
-    };
-    window.openSubModal = () => {
-      toggleDropdown(false);
-      document.getElementById("subModal").classList.add("show");
-    };
-    window.openAdminModal = () => {
-      toggleDropdown(false);
-      document.getElementById("adminModal").classList.add("show");
-    };
-    window.closeModal = (id) => document.getElementById(id).classList.remove("show");
-    window.selectPlan = (name, price, days, el) => {
-      selectedPlan = { name, price, days };
-      document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
-      el.classList.add("selected");
-      document.getElementById("selectedPlanLabel").textContent = `${name} - ${price}`;
-    };
-    window.openGallery = (adId) => {
-      const ad = allAds.find(a => a.id === adId);
-      if (!ad) return;
-      document.getElementById("galleryTitle").textContent = ad.title;
-      document.getElementById("galleryImgs").innerHTML = (ad.images || []).map(src => `<img src="${src}" />`).join("");
-      document.getElementById("galleryModal").classList.add("show");
-    };
   </script>
 </body>
 </html>
