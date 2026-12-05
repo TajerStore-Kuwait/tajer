@@ -25,10 +25,8 @@
       margin: 0;
       color: var(--text);
       min-height: 100vh;
-      /* ألوان خلفية حيوية وثابتة بوضوح أعلى وشفافية أقل */
       background: linear-gradient(-45deg, #115e59, #b45309, #be185d, #4338ca, #0369a1);
       background-size: 300% 300%;
-      /* حركة انسيابية متزنة */
       animation: bgGradientFlow 8s ease infinite;
     }
 
@@ -87,14 +85,14 @@
     .dropdown {
       position: absolute; left: 0; top: 46px; background: #fff;
       border: 1px solid var(--border); border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08); min-width: 220px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08); min-width: 240px;
       display: none; flex-direction: column; overflow: hidden; z-index: 100;
     }
     .dropdown.show { display: flex; }
     .dropdown button {
-      background: none; border: none; text-align: right; padding: 11px 16px;
+      background: none; border: none; text-align: right; padding: 12px 16px;
       font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f1f5f9;
-      width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+      width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
     }
     .dropdown button:hover { background: #f8fafc; color: var(--primary); }
 
@@ -223,7 +221,6 @@
             <button onclick="setView('my-ads')">إعلاناتي</button>
             <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
             <button onclick="openSubModal()">حالة الاشتراك</button>
-            <!-- زر الدعم المباشر المرتبط بالتواصل الخاص -->
             <button class="btn-wamd" onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
             <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
@@ -376,7 +373,6 @@
         </div>
       </div>
 
-      <!-- صندوق التعليمات الموجه للتواصل الخاص وعملية التحقق اليدوي -->
       <div class="instruction-box" style="border-color: #0d9488; background-color: #f0fdfa;">
         <div style="display: flex; align-items: center; gap: 8px; color: #0f766e; font-weight: bold; margin-bottom: 8px;">
           <span>⚡ خطوات الاشتراك والتفعيل الآمن:</span>
@@ -387,7 +383,7 @@
           3. بعد إتمام التحويل، سيُزودك الدفتر برقم مرجع العمليات الخاص بك لإدخاله أدناه وتأكيد الطلب.
         </p>
         <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactPrivateSupport()">
-          💬 اضغط هنا للتواصل مع الدعم الفني وتأكيد الاشتراك ⚡
+          💬 تواصل مع الدعم الفني وتأكيد الاشتراك ⚡
         </button>
       </div>
 
@@ -460,7 +456,6 @@
     const FREE_ADS_LIMIT = 5;
     const MAX_IMAGES_PER_AD = 5;
 
-    // الرقم الخاص للتواصل المشفر والتحقق اليدوي
     const PRIVATE_PHONE = "96552523284";
 
     const app = initializeApp(firebaseConfig);
@@ -489,7 +484,6 @@
       renderAds();
     };
 
-    // الدالة الموحدة للتواصل الخاص والتحقق اليدوي
     window.contactPrivateSupport = () => {
       toggleDropdown(false);
       closeModal('subModal');
