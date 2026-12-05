@@ -28,6 +28,7 @@
       background: linear-gradient(-45deg, #115e59, #b45309, #be185d, #4338ca, #0369a1);
       background-size: 300% 300%;
       animation: bgGradientFlow 8s ease infinite;
+      overflow-x: hidden;
     }
 
     @keyframes bgGradientFlow {
@@ -85,20 +86,20 @@
 
     .account-menu { position: relative; }
     .dropdown {
-      position: absolute;
-      right: 0;
-      left: auto;
-      top: 46px;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      top: auto;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      min-width: 220px;
-      max-width: calc(100vw - 24px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+      max-width: 280px;
+      margin-inline-start: auto;
       display: none;
       flex-direction: column;
       overflow: hidden;
-      z-index: 100;
+      z-index: 120;
     }
     .dropdown.show { display: flex; }
     .dropdown button {
@@ -140,173 +141,4 @@
     .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
     
     .ad-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    }
-    .ad-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 118, 110, 0.15); }
-    .ad-img-wrap { position: relative; height: 200px; background: #e2e8f0; cursor: pointer; }
-    .ad-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .img-count { position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.75); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; }
-    .cat-tag { position: absolute; bottom: 8px; left: 8px; background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-    .like-btn { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.92); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .like-btn:active { transform: scale(1.2); }
-    
-    .ad-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-    .contact-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
-    .contact-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .pill-phone { background: #e0f2fe; color: #0369a1; }
-    .pill-wa { background: #dcfce7; color: #15803d; }
-    .pill-ig { background: #fce7f3; color: #be185d; }
-
-    .ad-header-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .ad-title { font-size: 18px; font-weight: 800; margin: 0; color: #0f172a; line-height: 1.4; }
-    .ad-price { background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 16px; white-space: nowrap; }
-
-    .ad-desc-preview { font-size: 14px; color: #334155; line-height: 1.6; margin: 0 0 12px; word-break: break-word; }
-    .details-btn { background: none; border: none; color: var(--primary); font-weight: 700; font-size: 14px; cursor: pointer; padding: 4px 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; }
-    .details-btn:hover { text-decoration: underline; }
-
-    .ad-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; backdrop-filter: blur(4px); }
-    .modal-backdrop.show { display: flex; }
-    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .modal-header h3 { margin: 0; font-size: 20px; color: #0f172a; }
-    .close-modal { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .close-modal:hover { background: #e2e8f0; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #334155; }
-    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; outline: none; background: #fff; }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); }
-
-    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .plan-card { border: 2px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
-    .plan-card.selected { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15,118,110,0.15); transform: translateY(-2px); }
-    .plan-price { font-size: 22px; font-weight: 800; color: var(--primary); margin: 8px 0; }
-    
-    .instruction-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
-    
-    .reassurance-msg {
-      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
-      margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; color: #065f46;
-    }
-    .reassurance-msg svg { width: 24px; height: 24px; flex-shrink: 0; fill: #059669; margin-top: 2px; }
-
-    .gallery-imgs { display: flex; flex-direction: column; gap: 12px; }
-    .gallery-imgs img { width: 100%; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-
-    .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #f8fafc; }
-    .empty-state { text-align: center; padding: 48px 16px; background: rgba(255, 255, 255, 0.9); border: 2px dashed #cbd5e1; border-radius: 16px; color: var(--muted); }
-
-    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="nav-wrap">
-      <div class="brand" onclick="setView('home')">
-        <div class="brand-logo" title="شعار تاجر الحصري">
-          <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 12L12.5 15L18 9L23.5 15L27 12L25.5 18H10.5L9 12Z" fill="#f59e0b"/>
-            <path d="M8 21C8 25.5 11.5 28 18 28C24.5 28 28 25.5 28 21" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="15" cy="21.5" r="2" fill="#f59e0b"/>
-            <circle cx="21" cy="21.5" r="2" fill="#f59e0b"/>
-          </svg>
-        </div>
-        <span class="brand-text">تاجر</span>
-      </div>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن إعلان، منتج، خدمة..." oninput="renderAds()" />
-      </div>
-
-      <div class="nav-actions">
-        <button class="btn btn-primary" onclick="openNewAdModal()">+ أضف إعلان</button>
-        <button class="btn btn-accent" onclick="openSubModal()">الاشتراكات</button>
-        <button id="loginBtn" class="btn btn-outline" onclick="loginWithGoogle()">تسجيل الدخول (Google)</button>
-
-        <div id="accountMenuWrap" class="account-menu" style="display:none;">
-          <button class="btn btn-outline" id="userNameBtn" onclick="toggleDropdown()">حسابي ▾</button>
-          <div id="accountDropdown" class="dropdown">
-            <button onclick="setView('home')">الرئيسية (كل الإعلانات)</button>
-            <button onclick="setView('my-ads')">إعلاناتي</button>
-            <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
-            <button onclick="openSubModal()">حالة الاشتراك</button>
-            <button onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
-            <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
-            <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="sub-banner">
-      <div>
-        <strong style="font-size:18px;">مرحباً بك في منصة تاجر للإعلانات التجارية في الكويت</strong>
-        <div id="subStatusText" style="font-size:14px; opacity:0.95; margin-top:4px;">
-          سجّل دخولك بحساب Google للحصول على 5 إعلانات مجانية!
-        </div>
-      </div>
-      <div id="subBadgeWrap"></div>
-    </div>
-
-    <div class="categories-bar" id="categoriesBar">
-      <button class="cat-btn active" onclick="filterByCategory('الكل', this)">الكل</button>
-      <button class="cat-btn" onclick="filterByCategory('إلكترونيات', this)">إلكترونيات</button>
-      <button class="cat-btn" onclick="filterByCategory('هواتف', this)">هواتف</button>
-      <button class="cat-btn" onclick="filterByCategory('عقارات', this)">عقارات</button>
-      <button class="cat-btn" onclick="filterByCategory('سيارات', this)">سيارات</button>
-      <button class="cat-btn" onclick="filterByCategory('أثاث', this)">أثاث</button>
-      <button class="cat-btn" onclick="filterByCategory('خدمات', this)">خدمات</button>
-      <button class="cat-btn" onclick="filterByCategory('بحث عن عمل', this)">بحث عن عمل</button>
-    </div>
-
-    <div id="viewHeader" class="section-title" style="display:none;">
-      <span id="viewTitleText"></span>
-      <button class="btn btn-outline" onclick="setView('home')">العودة للرئيسية</button>
-    </div>
-
-    <div id="recentSection">
-      <div class="section-title">
-        <span>🔥 إعلانات حديثة (آخر 7 أيام)</span>
-        <span id="recentCount" style="font-size:14px; color:var(--muted);"></span>
-      </div>
-      <div id="recentAdsGrid" class="ads-grid"></div>
-    </div>
-
-    <div id="olderSection">
-      <div class="section-title">
-        <span>📦 إعلانات سابقة (أكثر من 7 أيام)</span>
-        <span id="olderCount" style="font-size:14px; color:var(--muted);"></span>
-      </div>
-      <div id="olderAdsGrid" class="ads-grid"></div>
-    </div>
-
-    <div id="filteredSection" style="display:none;">
-      <div id="filteredAdsGrid" class="ads-grid"></div>
-    </div>
-  </div>
-
-  <!-- Modal: إضافة إعلان -->
-  <div id="newAdModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>نشر إعلان جديد</h3>
-        <button class="close-modal" onclick="closeModal('newAdModal')">×</button>
-      </div>
-      <form onsubmit="submitAd(event)">
-        <div class="form-group">
-          <label>عنوان الإعلان *</label>
-          <input type="text" id="adTitle" required placeholder="مثال: آيفون 16 برو ماكس نظيف جداً" />
-        </div>
-        <div class="form-group">
-          <label>التصنيف *</label>
-          <select id="adCategory" required>
-            <option value="إلكترونيات">إلكترونيات</option>
-            <option value="هواتف">هواتف</option>
-            <option value
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px
