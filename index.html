@@ -165,6 +165,15 @@
     .badge-active { background: #dcfce7; color: #166534; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .badge-free { background: #e2e8f0; color: #334155; }
+    <div style="display: flex; gap: 10px; overflow-x: auto; padding: 15px 0; justify-content: center;">
+<button onclick="filterByCategory('الكل')" style="padding: 8px 16px; border-radius: 20px; border: none; background: #0f766e; color: white; cursor: pointer;">الكل</button>
+<button onclick="filterByCategory('إلكترونيات')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">إلكترونيات</button>
+<button onclick="filterByCategory('هواتف')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">هواتف</button>
+<button onclick="filterByCategory('عقارات')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">عقارات</button>
+<button onclick="filterByCategory('سيارات')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">سيارات</button>
+<button onclick="filterByCategory('أثاث')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">أثاث</button>
+<button onclick="filterByCategory('بحث عن عمل')" style="padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;">بحث عن عمل</button>
+</div>
 
     /* الأقسام */
     .section-title {
@@ -961,6 +970,12 @@
 <p style="margin: 0 0 8px 0; font-size: 16px; font-weight: bold; color: #334155;">إصدار خاص لمنصة تاجر</p>
 <p style="margin: 0; font-size: 14px; color: #64748b;">ملكية حصرية عبدالعظيم نادر عبدالعظيم محمود عبدلله</p>
 </div>
-
+<script>
+let currentCategory = 'الكل';
+function filterByCategory(category) {
+currentCategory = category;
+renderAds();
+}
+</script>
 </body>
 </html>
