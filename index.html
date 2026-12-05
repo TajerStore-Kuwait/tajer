@@ -221,7 +221,6 @@
             <button onclick="setView('my-ads')">إعلاناتي</button>
             <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
             <button onclick="openSubModal()">حالة الاشتراك</button>
-            <!-- خيار الدعم الفني المنظم تحت حالة الاشتراك -->
             <button onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
             <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
@@ -352,7 +351,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         <div>
           <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
-          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل عبر ومض.
+          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل عبر ومض أو التحويل البنكي.
         </div>
       </div>
 
@@ -374,18 +373,17 @@
         </div>
       </div>
 
-      <!-- الزر مستعيد لوظيفته الأساسية للتواصل السريع والآمن -->
       <div class="instruction-box" style="border-color: #0284c7; background-color: #f0f9ff;">
         <div style="display: flex; align-items: center; gap: 8px; color: #0369a1; font-weight: bold; margin-bottom: 8px;">
-          <span>⚡ خطوات الاشتراك الأسرع عبر ومض:</span>
+          <span>⚡ خطوات الاشتراك عبر ومض أو التحويل البنكي:</span>
         </div>
         <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
           1. اختر الباقة المناسبة (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
-          2. اضغط على الزر أدناه للتحويل الفوري عبر خدمة "ومض" وتأكيد رقم الحوالة.<br>
-          3. بعد إتمام التحويل، أدخل رقم المرجع أدناه لتأكيد طلبك.
+          2. اضغط على الزر أدناه للتحويل الفوري عبر خدمة "ومض" أو الحصول على تفاصيل حساب الآيبان (IBAN).<br>
+          3. بعد إتمام التحويل، يرجى التواصل معنا لتأكيد الطلب.
         </p>
         <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactPrivateSupport()">
-          💬 اضغط هنا للتحويل عبر ومض (96552523284) ⚡
+          💬 اضغط هنا للتحويل عبر ومض أو طلب الآيبان (IBAN) ⚡
         </button>
       </div>
 
@@ -489,7 +487,7 @@
     window.contactPrivateSupport = () => {
       toggleDropdown(false);
       closeModal('subModal');
-      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني أو تفعيل اشتراكي في منصة تاجر.`, '_blank');
+      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني وتفعيل اشتراكي في منصة تاجر عبر ومض أو الحصول على رقم الآيبان.`, '_blank');
     };
 
     getRedirectResult(auth).catch(e => {
@@ -687,7 +685,7 @@
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
               <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
               <div><strong>رقم المرجع المدخل:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار التحقق'}</div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '' : '⏳ بانتظار التحقق'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
                   <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل</button>
