@@ -25,10 +25,11 @@
       margin: 0;
       color: var(--text);
       min-height: 100vh;
-      background: linear-gradient(-45deg, #ffffff, #ccfbf1, #e0f2fe, #fef3c7, #f0fdfa);
-      background-size: 400% 400%;
-      /* حركة أسرع وأكثر حيوية */
-      animation: bgGradientFlow 6s ease infinite;
+      /* ألوان خلفية أكثر حيوية ووضوحاً */
+      background: linear-gradient(-45deg, #0f766e, #f59e0b, #ec4899, #6366f1, #06b6d4);
+      background-size: 500% 500%;
+      /* حركة أسرع وأكثر ديناميكية (4 ثواني) */
+      animation: bgGradientFlow 4s ease infinite;
     }
 
     @keyframes bgGradientFlow {
@@ -78,28 +79,30 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-wamd { background: #0891b2; color: #fff; } /* تميز زر ومض */
 
     .account-menu { position: relative; }
     .dropdown {
       position: absolute; left: 0; top: 46px; background: #fff;
       border: 1px solid var(--border); border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08); min-width: 210px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08); min-width: 220px;
       display: none; flex-direction: column; overflow: hidden; z-index: 100;
     }
     .dropdown.show { display: flex; }
     .dropdown button {
       background: none; border: none; text-align: right; padding: 11px 16px;
       font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f1f5f9;
+      width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 8px;
     }
     .dropdown button:hover { background: #f8fafc; color: var(--primary); }
 
     .container { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
 
     .sub-banner {
-      background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;
+      background: rgba(255, 255, 255, 0.95); color: var(--text);
       padding: 16px 20px; border-radius: 14px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; box-shadow: 0 6px 18px rgba(15, 118, 110, 0.18);
+      gap: 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); border: 1px solid var(--border);
     }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .badge-active { background: #dcfce7; color: #166534; }
@@ -121,10 +124,9 @@
     .cat-btn:hover { background: #ffffff; transform: translateY(-1px); }
     .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .section-title { font-size: 20px; font-weight: 800; margin: 20px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+    .section-title { font-size: 20px; font-weight: 800; margin: 20px 0 14px; display: flex; align-items: center; justify-content: space-between; color: #1e293b; }
     .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
     
-    /* تنسيق كارت الإعلان المحدث */
     .ad-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
@@ -173,12 +175,11 @@
     
     .weyay-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
     
-    /* رسالة طمأنة بارزة */
     .reassurance-msg {
-      background: #ecfdf5; border: 1px border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
       margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; color: #065f46;
     }
-    .reassurance-msg svg { width: 24px; height: 24px; flex-shrink: 0; fill: #059669; }
+    .reassurance-msg svg { width: 24px; height: 24px; flex-shrink: 0; fill: #059669; margin-top: 2px; }
 
     .gallery-imgs { display: flex; flex-direction: column; gap: 12px; }
     .gallery-imgs img { width: 100%; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
@@ -219,8 +220,10 @@
             <button onclick="setView('my-ads')">إعلاناتي</button>
             <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
             <button onclick="openSubModal()">حالة الاشتراك</button>
+            <!-- الزر الجديد: الدعم والاشتراك السريع بومض -->
+            <button class="btn-wamd" onclick="contactWamdSupport()">💬 تواصل مع ومض (52523284)</button>
             <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
-            <button style="color:#dc2626;" onclick="logoutUser()">تسجيل الخروج</button>
+            <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
           </div>
         </div>
       </div>
@@ -336,7 +339,7 @@
     </div>
   </div>
 
-  <!-- Modal: الاشتراكات وطمأنة المستخدم -->
+  <!-- Modal: الاشتراكات وطمأنة المستخدم مع خيار ومض -->
   <div id="subModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -349,7 +352,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         <div>
           <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
-          حوالي كل عمليات الدفع تتم يدوياً وعبر حسابات بنكية موثقة. لن يتم تفعيل الحساب أو خصم رصيدك إلا بعد مراجعة وتأكيد حوالتك من قبل الإدارة يدوياً. حقوقك محفوظة 100%.
+          جميع عمليات الدفع تتم يدوياً أو عبر التحويل المباشر. لن يتم تفعيل الحساب إلا بعد التأكد من وصول الحوالة. حقوقك محفوظة 100%. للتفعيل الفوري والآمن، نوصي بالتواصل المباشر عبر ومض.
         </div>
       </div>
 
@@ -371,27 +374,27 @@
         </div>
       </div>
 
-      <div class="weyay-box">
-        <strong>طريقة التفعيل (تحويل يدوي عبر بنك Weyay):</strong><br>
-        1. حوّل قيمة الباقة المختارة (<span id="selectedPlanLabel">شهري - 1.50 د.ك</span>) إلى حسابنا.<br>
-        2. أدخل **رقم المرجع / العملية** في الخانة أدناه واضغط "إرسال طلب التفعيل".
-        
-        <div style="background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 12px;">
-          <p style="margin: 0 0 8px 0; font-weight: bold; color: #1e293b;">بيانات التحويل البنكي:</p>
-          <div style="display: grid; gap: 4px; font-size: 13px; color: #334155;">
-            <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">الاسم:</span><span style="font-weight: 600; color: #0f172a;">ABDELAZIEM NADER ABDELAZIEM ABDALLA</span></div>
-            <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">الآيبان:</span><span style="font-weight: 600; color: #0284c7;" dir="ltr">KW12 NBOK 0000 0000 0000 2037 4415 89</span></div>
-            <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">سويفت كود:</span><span style="font-weight: 600; color: #0f172a;">NBOKKWKW</span></div>
-          </div>
+      <!-- صندوق التأكيد والاشتراك عبر ومض برقم الهاتف المحدث -->
+      <div class="weyay-box" style="border-color: #0891b2; background-color: #f0fdf4;">
+        <div style="display: flex; align-items: center; gap: 8px; color: #0f766e; font-weight: bold; margin-bottom: 8px;">
+          <span>⚡ اشتراكم أسرع وأضمن عبر (ومض — Wamd):</span>
         </div>
+        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155;">
+          لتفعيل اشتراكك (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>) فوراً وبأعلى أمان، يرجى تحويل المبلغ عبر خدمة "ومض" والتواصل مباشرة مع الدعم الفني:
+        </p>
+        <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactWamdSpecial()">
+          💬 اضغط هنا للتواصل مع ومض (52523284) ⚡
+        </button>
       </div>
+
+      <hr style="border: 0; border-top: 1px dashed var(--border); margin: 20px 0;">
 
       <form onsubmit="submitSubscription(event)">
         <div class="form-group">
-          <label>رقم عملية التحويل (Weyay Reference Number) *</label>
+          <label>أو أدخل رقم مرجع التحويل اليدوي *</label>
           <input type="text" id="txNumber" required placeholder="أدخل رقم المرجع هنا..." />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; height:48px;">إرسال طلب التفعيل</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; height:48px;">إرسال طلب التفعيل اليدوي</button>
       </form>
     </div>
   </div>
@@ -453,6 +456,9 @@
     const FREE_ADS_LIMIT = 5;
     const MAX_IMAGES_PER_AD = 5;
 
+    // الرقم المباشر للعميل
+    const CLIENT_PHONE = "96552523284";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -477,6 +483,17 @@
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       renderAds();
+    };
+
+    // دوال الاتصال المباشر برقم العميل المحدث للـ دعم و ومض
+    window.contactWamdSupport = () => {
+      toggleDropdown(false);
+      window.open(`https://wa.me/${CLIENT_PHONE}?text=مرحباً، أرغب في الاستفسار عن الدعم أو الاشتراك في منصة تاجر عبر ومض.`, '_blank');
+    };
+
+    window.contactWamdSpecial = () => {
+      closeModal('subModal');
+      window.open(`https://wa.me/${CLIENT_PHONE}?text=مرحباً، قمت بتحويل مبلغ الاشتراك لباقة (${selectedPlan.name} - ${selectedPlan.price}) عبر ومض، وأود تفعيل حسابي فوراً.`, '_blank');
     };
 
     getRedirectResult(auth).catch(e => {
@@ -674,7 +691,7 @@
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
               <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
               <div><strong>المرجع البنكي:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? 'وض' : '⏳ بانتظار المراجعة'}</div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار المراجعة'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
                   <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل يدوياً</button>
@@ -718,8 +735,14 @@
     window.selectPlan = (name, price, days, el) => { selectedPlan = { name, price, days }; document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); el.classList.add("selected"); document.getElementById("selectedPlanLabel").textContent = `${name} - ${price}`; };
     window.openGallery = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("galleryTitle").textContent = ad.title; document.getElementById("galleryImgs").innerHTML = (ad.images || []).map(src => `<img src="${src}" />`).join(""); document.getElementById("galleryModal").classList.add("show"); };
 
-    /* فتح نافذة الوصف الكامل */
-    window.openDetailsModal = (title, desc) => { document.getElementById("detailsTitle").textContent = title; document.getElementById("detailsContent").textContent = desc; document.getElementById("detailsModal").classList.add("show"); };
+    // فتح نافذة الوصف الكامل بأمان عبر المعرف
+    window.openDetailsModal = (adId) => {
+      const ad = allAds.find(a => a.id === adId);
+      if (!ad) return;
+      document.getElementById("detailsTitle").textContent = ad.title || "تفاصيل الإعلان";
+      document.getElementById("detailsContent").textContent = ad.description || "";
+      document.getElementById("detailsModal").classList.add("show");
+    };
 
     window.renderAds = () => {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -769,7 +792,6 @@
         </div>
       `;
 
-      // التعامل مع معاينة الوصف
       const desc = ad.description || "";
       const isLongDesc = desc.length > 120;
       const previewDesc = isLongDesc ? desc.substring(0, 120) + "..." : desc;
@@ -789,7 +811,7 @@
               ${ad.price ? `<div class="ad-price">${ad.price}</div>` : ""}
             </div>
             <p class="ad-desc-preview">${previewDesc}</p>
-            ${isLongDesc ? `<button class="details-btn" onclick="openDetailsModal(\`${ad.title.replace(/`/g, '\\`')}\`, \`${desc.replace(/`/g, '\\`')}\`)">👁️ عرض التفاصيل كاملة</button>` : ""}
+            ${isLongDesc ? `<button class="details-btn" onclick="openDetailsModal('${ad.id}')">👁️ عرض التفاصيل كاملة</button>` : ""}
             <div class="ad-meta">
               <span>${ad.ownerName || "معلن"} • ${dateStr}</span>
               ${isOwnerOrAdmin ? `<button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteAd('${ad.id}')">حذف</button>` : ""}
