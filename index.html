@@ -25,11 +25,11 @@
       margin: 0;
       color: var(--text);
       min-height: 100vh;
-      /* ألوان خلفية أكثر حيوية ووضوحاً */
-      background: linear-gradient(-45deg, #0f766e, #f59e0b, #ec4899, #6366f1, #06b6d4);
-      background-size: 500% 500%;
-      /* حركة أسرع وأكثر ديناميكية (4 ثواني) */
-      animation: bgGradientFlow 4s ease infinite;
+      /* ألوان خلفية حيوية وثابتة بوضوح أعلى وشفافية أقل */
+      background: linear-gradient(-45deg, #115e59, #b45309, #be185d, #4338ca, #0369a1);
+      background-size: 300% 300%;
+      /* حركة انسيابية متزنة */
+      animation: bgGradientFlow 8s ease infinite;
     }
 
     @keyframes bgGradientFlow {
@@ -39,8 +39,8 @@
     }
 
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -69,9 +69,10 @@
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: none; padding: 9px 15px; border-radius: 10px; font-weight: 700;
-      font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex;
-      align-items: center; gap: 6px; justify-content: center;
+      font-size: 14px; cursor: pointer; transition: all 0.2s ease; display: inline-flex;
+      align-items: center; gap: 6px; justify-content: center; transform: scale(1);
     }
+    .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #0f172a; }
@@ -79,7 +80,8 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-wamd { background: #0891b2; color: #fff; } /* تميز زر ومض */
+    .btn-wamd { background: #0891b2; color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3); }
+    .btn-wamd:hover { background: #0369a1; }
 
     .account-menu { position: relative; }
     .dropdown {
@@ -118,10 +120,10 @@
     .cat-btn {
       padding: 8px 18px; border-radius: 20px; border: 1px solid #cbd5e1;
       background: rgba(255, 255, 255, 0.92); color: #334155; font-weight: 700;
-      font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s;
+      font-size: 14px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
-    .cat-btn:hover { background: #ffffff; transform: translateY(-1px); }
+    .cat-btn:hover { background: #ffffff; transform: translateY(-2px); }
     .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .section-title { font-size: 20px; font-weight: 800; margin: 20px 0 14px; display: flex; align-items: center; justify-content: space-between; color: #1e293b; }
@@ -129,15 +131,16 @@
     
     .ad-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
+      overflow: hidden; display: flex; flex-direction: column; transition: all 0.2s ease;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-    .ad-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12); }
+    .ad-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 118, 110, 0.15); }
     .ad-img-wrap { position: relative; height: 200px; background: #e2e8f0; cursor: pointer; }
     .ad-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .img-count { position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.75); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 12px; }
     .cat-tag { position: absolute; bottom: 8px; left: 8px; background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-    .like-btn { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.92); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .like-btn { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.92); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .like-btn:active { transform: scale(1.2); }
     
     .ad-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
     .contact-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
@@ -166,14 +169,14 @@
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #334155; }
     .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; outline: none; background: #fff; }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); ring: 2px solid #99f6e4; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); }
 
     .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .plan-card { border: 2px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: 0.2s; }
-    .plan-card.selected { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15,118,110,0.15); }
+    .plan-card { border: 2px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+    .plan-card.selected { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15,118,110,0.15); transform: translateY(-2px); }
     .plan-price { font-size: 22px; font-weight: 800; color: var(--primary); margin: 8px 0; }
     
-    .weyay-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+    .instruction-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 16px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
     
     .reassurance-msg {
       background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px;
@@ -220,8 +223,8 @@
             <button onclick="setView('my-ads')">إعلاناتي</button>
             <button onclick="setView('liked-ads')">الإعلانات المعجب بها ❤️</button>
             <button onclick="openSubModal()">حالة الاشتراك</button>
-            <!-- الزر الجديد: الدعم والاشتراك السريع بومض -->
-            <button class="btn-wamd" onclick="contactWamdSupport()">💬 تواصل مع ومض (52523284)</button>
+            <!-- زر الدعم المباشر المرتبط بالتواصل الخاص -->
+            <button class="btn-wamd" onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
             <button style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
           </div>
@@ -339,7 +342,7 @@
     </div>
   </div>
 
-  <!-- Modal: الاشتراكات وطمأنة المستخدم مع خيار ومض -->
+  <!-- Modal: الاشتراكات وطمأنة المستخدم -->
   <div id="subModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -347,12 +350,11 @@
         <button class="close-modal" onclick="closeModal('subModal')">×</button>
       </div>
 
-      <!-- رسالة الطمأنة لضمان الحقوق -->
       <div class="reassurance-msg">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
         <div>
           <strong style="display:block; margin-bottom:4px;">أموالك في أمان ومحفوظة بالكامل</strong>
-          جميع عمليات الدفع تتم يدوياً أو عبر التحويل المباشر. لن يتم تفعيل الحساب إلا بعد التأكد من وصول الحوالة. حقوقك محفوظة 100%. للتفعيل الفوري والآمن، نوصي بالتواصل المباشر عبر ومض.
+          جميع عمليات الدفع تتم بدقة وعناية. لن يتم تفعيل الحساب إلا بعد التأكد والمراجعة المباشرة. حقوقك محفوظة 100%. للتفعيل، يرجى التواصل مع الدعم الفني.
         </div>
       </div>
 
@@ -374,16 +376,18 @@
         </div>
       </div>
 
-      <!-- صندوق التأكيد والاشتراك عبر ومض برقم الهاتف المحدث -->
-      <div class="weyay-box" style="border-color: #0891b2; background-color: #f0fdf4;">
+      <!-- صندوق التعليمات الموجه للتواصل الخاص وعملية التحقق اليدوي -->
+      <div class="instruction-box" style="border-color: #0d9488; background-color: #f0fdfa;">
         <div style="display: flex; align-items: center; gap: 8px; color: #0f766e; font-weight: bold; margin-bottom: 8px;">
-          <span>⚡ اشتراكم أسرع وأضمن عبر (ومض — Wamd):</span>
+          <span>⚡ خطوات الاشتراك والتفعيل الآمن:</span>
         </div>
-        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155;">
-          لتفعيل اشتراكك (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>) فوراً وبأعلى أمان، يرجى تحويل المبلغ عبر خدمة "ومض" والتواصل مباشرة مع الدعم الفني:
+        <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
+          1. اختر الباقة المناسبة (<span id="selectedPlanLabel" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
+          2. اضغط على زر التواصل أدناه للتحدث مع الدعم الفني وإتمام التحويل.<br>
+          3. بعد إتمام التحويل، سيُزودك الدفتر برقم مرجع العمليات الخاص بك لإدخاله أدناه وتأكيد الطلب.
         </p>
-        <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactWamdSpecial()">
-          💬 اضغط هنا للتواصل مع ومض (52523284) ⚡
+        <button type="button" class="btn btn-wamd" style="width: 100%; justify-content: center; padding: 12px; font-size: 16px;" onclick="contactPrivateSupport()">
+          💬 اضغط هنا للتواصل مع الدعم الفني وتأكيد الاشتراك ⚡
         </button>
       </div>
 
@@ -391,10 +395,10 @@
 
       <form onsubmit="submitSubscription(event)">
         <div class="form-group">
-          <label>أو أدخل رقم مرجع التحويل اليدوي *</label>
-          <input type="text" id="txNumber" required placeholder="أدخل رقم المرجع هنا..." />
+          <label>أدخل رقم مرجع عملية التحويل الخاص بك *</label>
+          <input type="text" id="txNumber" required placeholder="أدخل الرقم هنا لتأكيد طلبك..." />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; height:48px;">إرسال طلب التفعيل اليدوي</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; height:48px;">إرسال طلب التفعيل</button>
       </form>
     </div>
   </div>
@@ -414,7 +418,7 @@
   <div id="galleryModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="galleryTitle">صور الإعلان</h3>
+        <h3>صور الإعلان</h3>
         <button class="close-modal" onclick="closeModal('galleryModal')">×</button>
       </div>
       <div id="galleryImgs" class="gallery-imgs"></div>
@@ -456,8 +460,8 @@
     const FREE_ADS_LIMIT = 5;
     const MAX_IMAGES_PER_AD = 5;
 
-    // الرقم المباشر للعميل
-    const CLIENT_PHONE = "96552523284";
+    // الرقم الخاص للتواصل المشفر والتحقق اليدوي
+    const PRIVATE_PHONE = "96552523284";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -485,15 +489,11 @@
       renderAds();
     };
 
-    // دوال الاتصال المباشر برقم العميل المحدث للـ دعم و ومض
-    window.contactWamdSupport = () => {
+    // الدالة الموحدة للتواصل الخاص والتحقق اليدوي
+    window.contactPrivateSupport = () => {
       toggleDropdown(false);
-      window.open(`https://wa.me/${CLIENT_PHONE}?text=مرحباً، أرغب في الاستفسار عن الدعم أو الاشتراك في منصة تاجر عبر ومض.`, '_blank');
-    };
-
-    window.contactWamdSpecial = () => {
       closeModal('subModal');
-      window.open(`https://wa.me/${CLIENT_PHONE}?text=مرحباً، قمت بتحويل مبلغ الاشتراك لباقة (${selectedPlan.name} - ${selectedPlan.price}) عبر ومض، وأود تفعيل حسابي فوراً.`, '_blank');
+      window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني أو تفعيل اشتراكي في منصة تاجر.`, '_blank');
     };
 
     getRedirectResult(auth).catch(e => {
@@ -575,7 +575,7 @@
       } else {
         const remaining = getRemainingFreeAds();
         if (userProfile.subscriptionStatus === "pending") {
-          textEl.textContent = "طلب اشتراكك قيد المراجعة اليدوية من الإدارة.";
+          textEl.textContent = "طلب اشتراكك قيد المراجعة والتحقق اليدوي.";
           badgeEl.innerHTML = `<span class="badge badge-pending">بانتظار التأكيد ⏳</span>`;
         } else if (remaining > 0) {
           textEl.textContent = `متبقي لك (${remaining}/5) إعلانات مجانية.`;
@@ -676,7 +676,7 @@
 
       await updateDoc(doc(db, "users", currentUser.uid), { subscriptionStatus: "pending" });
       e.target.reset(); closeModal("subModal");
-      alert("تم إرسال طلبك بنجاح. سيتم مراجعة الحوالة وتفعيل اشتراكك يدوياً بواسطة الإدارة.");
+      alert("تم إرسال طلب التفعيل بنجاح. سيتم التحقق من المرجع وتفعيل حسابك يدوياً.");
     };
 
     function listenAdminRequests() {
@@ -690,11 +690,11 @@
             <div class="admin-item">
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
               <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
-              <div><strong>المرجع البنكي:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار المراجعة'}</div>
+              <div><strong>رقم المرجع المدخل:</strong> <code>${r.txNumber}</code></div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار التحقق'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
-                  <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل يدوياً</button>
+                  <button class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل</button>
                   <button class="btn btn-danger" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'rejected')">رفض</button>
                 </div>
               ` : ''}
@@ -734,15 +734,7 @@
     window.closeModal = (id) => document.getElementById(id).classList.remove("show");
     window.selectPlan = (name, price, days, el) => { selectedPlan = { name, price, days }; document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected")); el.classList.add("selected"); document.getElementById("selectedPlanLabel").textContent = `${name} - ${price}`; };
     window.openGallery = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("galleryTitle").textContent = ad.title; document.getElementById("galleryImgs").innerHTML = (ad.images || []).map(src => `<img src="${src}" />`).join(""); document.getElementById("galleryModal").classList.add("show"); };
-
-    // فتح نافذة الوصف الكامل بأمان عبر المعرف
-    window.openDetailsModal = (adId) => {
-      const ad = allAds.find(a => a.id === adId);
-      if (!ad) return;
-      document.getElementById("detailsTitle").textContent = ad.title || "تفاصيل الإعلان";
-      document.getElementById("detailsContent").textContent = ad.description || "";
-      document.getElementById("detailsModal").classList.add("show");
-    };
+    window.openDetailsModal = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("detailsTitle").textContent = ad.title || "تفاصيل الإعلان"; document.getElementById("detailsContent").textContent = ad.description || ""; document.getElementById("detailsModal").classList.add("show"); };
 
     window.renderAds = () => {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
