@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
   <title>تاجر | منصة الإعلانات التجارية</title>
+
+  <!-- وسوم الميتا لتحسين معاينة الرابط والشعار عند المشاركة -->
+  <meta name="description" content="منصة الإعلانات التجارية الأولى في الكويت. تصفح أحدث الإعلانات أو أعلن عن سلعك وخدماتك بسهولة." />
+  <meta property="og:site_name" content="تاجر" />
+  <meta property="og:title" content="تاجر | منصة الإعلانات التجارية في الكويت" />
+  <meta property="og:description" content="منصة الإعلانات التجارية الأولى في الكويت. تصفح أحدث الإعلانات أو أعلن عن سلعك وخدماتك بسهولة." />
+  <meta property="og:url" content="https://tajerstore-kuwait.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://tajerstore-kuwait.github.io/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تاجر | منصة الإعلانات التجارية في الكويت" />
+  <meta name="twitter:description" content="منصة الإعلانات التجارية الأولى في الكويت. تصفح أحدث الإعلانات أو أعلن عن سلعك وخدماتك بسهولة." />
+  <meta name="twitter:image" content="https://tajerstore-kuwait.github.io/logo.png" />
+
+  <!-- أيقونة تبويب المتصفح -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230f766e'/%3E%3Cpath d='M9 12L12.5 15L18 9L23.5 15L27 12L25.5 18H10.5L9 12Z' fill='%23f59e0b'/%3E%3Cpath d='M8 21C8 25.5 11.5 28 18 28C24.5 28 28 25.5 28 21' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='15' cy='21.5' r='2' fill='%23f59e0b'/%3E%3Ccircle cx='21' cy='21.5' r='2' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -758,7 +775,7 @@
     }
 
     window.handleRequest = async (reqId, uid, planName, planDays, decision) => {
-      await updateDoc(doc(db, "subscription_requests"), { status: decision });
+      await updateDoc(doc(db, "subscription_requests", reqId), { status: decision });
       if (decision === "approved") {
         await updateDoc(doc(db, "users", uid), { subscriptionStatus: "active", planName, expiresAt: Date.now() + planDays * 86400000 });
       } else {
