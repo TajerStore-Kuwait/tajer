@@ -491,7 +491,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -556,14 +556,27 @@
       window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود الاشتراك في باقة ${selectedPlan.name} (${selectedPlan.price}) عبر خدمة ومض.`, '_blank');
     };
 
-    getRedirectResult(auth).catch(e => {
-      if (e.code && e.code !== 'auth/popup-closed-by-user') {
-        console.warn("Redirect sign-in note:", e.code, e.message);
-      }
-    });
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result && result.user) {
+          console.log("Signed in via redirect:", result.user.email);
+        }
+      })
+      .catch((e) => {
+        if (e && e.code && e.code !== 'auth/popup-closed-by-user') {
+          console.error("Redirect sign-in error:", e.code, e.message);
+          alert(`تعذر إكمال تسجيل الدخول (${e.code}): ${e.message}`);
+        }
+      });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
+      const loginBtn = document.getElementById("loginBtn");
+      if (loginBtn) {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "تسجيل الدخول (Google)";
+      }
+
       if (user) {
         document.getElementById("loginBtn").style.display = "none";
         document.getElementById("accountMenuWrap").style.display = "block";
@@ -783,19 +796,19 @@
     };
 
     window.loginWithGoogle = async () => {
+      const loginBtn = document.getElementById("loginBtn");
       try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        if (
-          e.code === 'auth/popup-blocked' ||
-          e.code === 'auth/operation-not-supported-in-this-environment'
-        ) {
-          await signInWithRedirect(auth, provider);
-        } else if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') {
-          return;
-        } else {
-          alert(`تعذر تسجيل الدخول (${e.code || "error"}): ${e.message}`);
+        if (loginBtn) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = "جاري التحويل لـ Google...";
         }
+        await signInWithRedirect(auth, provider);
+      } catch (e) {
+        if (loginBtn) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "تسجيل الدخول (Google)";
+        }
+        alert(`تعذر بدء تسجيل الدخول (${e.code || "error"}): ${e.message}`);
       }
     };
 
