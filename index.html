@@ -255,7 +255,7 @@
             <button type="button" onclick="openSubModal()">حالة الاشتراك</button>
             <button type="button" onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button type="button" id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">لوحة الإدارة (الطلبات)</button>
-            <button type="button" style="color:#dc2626;" onclick="logoutUser()">تسجل الخروج</button>
+            <button type="button" style="color:#dc2626;" onclick="logoutUser()">تسجيل الخروج</button>
           </div>
         </div>
       </div>
@@ -405,7 +405,6 @@
         </div>
       </div>
 
-      <!-- الزرين الأساسيين الجديدين -->
       <div class="actions-grid">
         <button type="button" class="btn btn-bank" style="padding: 14px; font-size: 15px;" onclick="switchTab('bank')">
           💳 الاشتراك عبر التحويل البنكي
@@ -415,7 +414,6 @@
         </button>
       </div>
 
-      <!-- تبويب ومض -->
       <div id="wamdTabContent" class="instruction-box" style="border-color: #0284c7; background-color: #f0f9ff; display: none;">
         <div style="display: flex; align-items: center; gap: 8px; color: #0369a1; font-weight: bold; margin-bottom: 8px;">
           <span>⚡ الاشتراك السريع والفوري عبر ومض:</span>
@@ -432,7 +430,6 @@
         </div>
       </div>
 
-      <!-- تبويب التحويل البنكي -->
       <div id="bankTabContent" class="instruction-box" style="border-color: #64748b; background-color: #f1f5f9;">
         <div style="display: flex; align-items: center; gap: 8px; color: #475569; font-weight: bold; margin-bottom: 8px;">
           <span>💳 خطوات الاشتراك عبر التحويل البنكي:</span>
@@ -440,7 +437,7 @@
         <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
           1. اختر الباقة (<span id="selectedPlanLabelBank" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
           2. قم بالتحويل البنكي.<br>
-          3. أدخل رقم مرجع العملية أدناه ليتم التحقق منه تلقائياً وتفعيل اشتراكك.
+          3. أدخل رقم مرجع العملية أدناه ليتم التحقق منه وتفعيل اشتراكك.
         </p>
       </div>
 
@@ -510,9 +507,7 @@
     const ADMIN_EMAIL = "Aboodnader52523284@gmail.com".toLowerCase();
     const FREE_ADS_LIMIT = 5;
     const MAX_IMAGES_PER_AD = 5;
-
     const PRIVATE_PHONE = "96552523284";
-    const SECRET_TRIGGER_CODE = "52523284";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -526,10 +521,6 @@
     let currentView = "home";
     let currentCategory = "الكل";
     let selectedPlan = { name: "شهري", price: "1.50 د.ك", days: 30 };
-
-    function isMobileBrowser() {
-      return /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
-    }
 
     window.validateImagesLimit = (input) => {
       if (input.files && input.files.length > MAX_IMAGES_PER_AD) {
@@ -566,8 +557,8 @@
     };
 
     getRedirectResult(auth).catch(e => {
-      if (e.code !== 'auth/popup-closed-by-user') {
-        console.log("Redirect error:", e.message);
+      if (e.code && e.code !== 'auth/popup-closed-by-user') {
+        console.warn("Redirect sign-in note:", e.code, e.message);
       }
     });
 
@@ -598,9 +589,14 @@
       const snap = await getDoc(userRef);
       if (!snap.exists()) {
         userProfile = {
-          uid: user.uid, name: user.displayName || "مستخدم تاجر", email: user.email || "",
-          subscriptionStatus: isAdmin ? "active" : "none", planName: isAdmin ? "حساب الإدارة" : "",
-          expiresAt: isAdmin ? Date.now() + 36500 * 86400000 : 0, adsPublishedCount: 0, likedAds: []
+          uid: user.uid,
+          name: user.displayName || "مستخدم تاجر",
+          email: user.email || "",
+          subscriptionStatus: isAdmin ? "active" : "none",
+          planName: isAdmin ? "حساب الإدارة" : "",
+          expiresAt: isAdmin ? Date.now() + 36500 * 86400000 : 0,
+          adsPublishedCount: 0,
+          likedAds: []
         };
         await setDoc(userRef, userProfile);
       } else {
@@ -661,6 +657,8 @@
     onSnapshot(adsQuery, (snapshot) => {
       allAds = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAds();
+    }, (err) => {
+      console.error("Ads snapshot error:", err);
     });
 
     function compressImage(file) {
@@ -786,16 +784,17 @@
 
     window.loginWithGoogle = async () => {
       try {
-        if (isMobileBrowser()) {
-          await signInWithRedirect(auth, provider);
-          return;
-        }
         await signInWithPopup(auth, provider);
       } catch (e) {
-        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment' || e.code === 'auth/cancelled-popup-request') {
+        if (
+          e.code === 'auth/popup-blocked' ||
+          e.code === 'auth/operation-not-supported-in-this-environment'
+        ) {
           await signInWithRedirect(auth, provider);
+        } else if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') {
+          return;
         } else {
-          alert("تعذر تسجيل الدخول: " + e.message);
+          alert(`تعذر تسجيل الدخول (${e.code || "error"}): ${e.message}`);
         }
       }
     };
