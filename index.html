@@ -1,3 +1,7 @@
+عدّلت لك الكود بالكامل:
+ * أضفت بيانات التحويل البنكي الخاصة بك مع زر نسخ سريع للـ IBAN.
+ * حدّثت loginWithGoogle() ليستخدم signInWithPopup أولاً على المتصفحات (لحل مشكلة Chrome على الآيباد) ويرجع تلقائياً إلى signInWithRedirect إذا حظر المتصفح النافذة المنبثقة.
+ * أضفت أزرار تسجيل الدخول عبر فيسبوك وX (تويتر) باستخدام FacebookAuthProvider وTwitterAuthProvider في Firebase Auth (تحتاج فقط تفعيلهما في لوحة Firebase وإدخال مفاتيح التطبيق لكل منصة). أما إنستقرام وتيك توك فهما لا يدعمان تسجيل دخول OAuth مباشر في صفحة ثابتة على GitHub Pages بدون خادم خلفي (Backend).
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -100,6 +104,12 @@
     .btn-wamd:hover { background: #0369a1; }
     .btn-bank { background: #64748b; color: #fff; box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3); }
     .btn-bank:hover { background: #475569; }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-fb:hover { background: #1565c0; }
+    .btn-x { background: #0f172a; color: #fff; }
+    .btn-x:hover { background: #1e293b; }
+
+    .auth-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .account-menu { position: relative; }
     .dropdown {
@@ -244,7 +254,11 @@
       <div class="nav-actions">
         <button type="button" class="btn btn-primary" onclick="openNewAdModal()">+ أضف إعلان</button>
         <button type="button" class="btn btn-accent" onclick="openSubModal()">الاشتراكات</button>
-        <button type="button" id="loginBtn" class="btn btn-outline" onclick="loginWithGoogle()">تسجيل الدخول (Google)</button>
+        <div id="loginButtonsWrap" class="auth-group">
+          <button type="button" id="loginBtn" class="btn btn-outline" onclick="loginWithGoogle()">Google</button>
+          <button type="button" id="fbLoginBtn" class="btn btn-fb" onclick="loginWithProvider('facebook')">Facebook</button>
+          <button type="button" id="xLoginBtn" class="btn btn-x" onclick="loginWithProvider('twitter')">X</button>
+        </div>
 
         <div id="accountMenuWrap" class="account-menu" style="display:none;">
           <button type="button" class="btn btn-outline" id="userNameBtn" onclick="toggleDropdown(undefined, event)">حسابي ▾</button>
@@ -267,7 +281,7 @@
       <div>
         <strong style="font-size:18px;">مرحباً بك في منصة تاجر للإعلانات التجارية في الكويت</strong>
         <div id="subStatusText" style="font-size:14px; opacity:0.95; margin-top:4px;">
-          سجّل دخولك بحساب Google للحصول على 5 إعلانات مجانية!
+          سجّل دخولك للحصول على 5 إعلانات مجانية!
         </div>
       </div>
       <div id="subBadgeWrap"></div>
@@ -437,12 +451,12 @@
         <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
           1. اختر الباقة (<span id="selectedPlanLabelBank" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
           2. قم بالتحويل البنكي إلى البيانات التالية:<br>
-          <strong>الاسم:</strong> ABDELAZIEM NADER ABDELAZIEM ABDALLA<br>
-          <strong>رقم الحساب:</strong> 2037441589<br>
-          <strong>آيبان (IBAN):</strong> <code id="ibanText" style="background:#fff; padding:2px 6px; border-radius:6px; border:1px solid #cbd5e1;">KW12 NBOK 0000 0000 0000 2037 4415 89</code>
+          <strong>الاسم:</strong> ABDELAZIEM NADER ABDELAZIEM ABDALLA[span_1](start_span)[span_1](end_span)<br>
+          <strong>رقم الحساب:</strong> 2037441589[span_2](start_span)[span_2](end_span)<br>
+          <strong>آيبان (IBAN):</strong> <code id="ibanText" style="background:#fff; padding:2px 6px; border-radius:6px; border:1px solid #cbd5e1;">KW12 NBOK 0000 0000 0000 2037 4415 89</code>[span_3](start_span)[span_3](end_span)
           <button type="button" class="btn btn-outline" style="padding: 3px 9px; font-size: 12px; margin-right: 6px;" onclick="copyIban()">نسخ IBAN</button><br>
-          <strong>سويفت (SWIFT):</strong> NBOKKWKW<br>
-          <strong>عنوان البنك:</strong> ABDULLAH AL-AHMAD STREET, SHARQ<br>
+          <strong>سويفت (SWIFT):</strong> NBOKKWKW[span_4](start_span)[span_4](end_span)<br>
+          <strong>عنوان البنك:</strong> ABDULLAH AL-AHMAD STREET, SHARQ[span_5](start_span)[span_5](end_span)<br>
           3. أدخل رقم مرجع العملية أدناه ليتم التحقق منه وتفعيل اشتراكك.
         </p>
       </div>
@@ -497,7 +511,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, FacebookAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -518,8 +532,11 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+    const facebookProvider = new FacebookAuthProvider();
+    const twitterProvider = new TwitterAuthProvider();
 
     let currentUser = null;
     let userProfile = null;
@@ -576,7 +593,7 @@
     getRedirectResult(auth)
       .then((result) => {
         if (result && result.user) {
-          console.log("Signed in via redirect:", result.user.email);
+          console.log("Signed in via redirect:", result.user.email || result.user.uid);
         }
       })
       .catch((e) => {
@@ -588,14 +605,10 @@
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const loginBtn = document.getElementById("loginBtn");
-      if (loginBtn) {
-        loginBtn.disabled = false;
-        loginBtn.textContent = "تسجيل الدخول (Google)";
-      }
+      setAuthButtonsDisabled(false);
 
       if (user) {
-        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("loginButtonsWrap").style.display = "none";
         document.getElementById("accountMenuWrap").style.display = "block";
         document.getElementById("userNameBtn").textContent = (user.displayName || "حسابي") + " ▾";
 
@@ -606,13 +619,47 @@
         if (isAdmin) listenAdminRequests();
       } else {
         userProfile = null;
-        document.getElementById("loginBtn").style.display = "inline-flex";
+        document.getElementById("loginButtonsWrap").style.display = "inline-flex";
         document.getElementById("accountMenuWrap").style.display = "none";
         toggleDropdown(false);
         updateSubBanner();
       }
       renderAds();
     });
+
+    function setAuthButtonsDisabled(disabled) {
+      ["loginBtn", "fbLoginBtn", "xLoginBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    }
+
+    async function signInWithProviderSmart(providerObj, providerLabel) {
+      setAuthButtonsDisabled(true);
+      try {
+        await signInWithPopup(auth, providerObj);
+      } catch (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) {
+          await signInWithRedirect(auth, providerObj);
+          return;
+        }
+        setAuthButtonsDisabled(false);
+        if (e && e.code !== "auth/popup-closed-by-user") {
+          alert(`تعذر تسجيل الدخول عبر ${providerLabel} (${e.code || "error"}): ${e.message}`);
+        }
+      }
+    }
+
+    window.loginWithGoogle = () => signInWithProviderSmart(googleProvider, "Google");
+
+    window.loginWithProvider = (type) => {
+      if (type === "facebook") {
+        return signInWithProviderSmart(facebookProvider, "Facebook");
+      }
+      if (type === "twitter") {
+        return signInWithProviderSmart(twitterProvider, "X");
+      }
+    };
 
     async function loadOrCreateUserProfile(user, isAdmin) {
       const userRef = doc(db, "users", user.uid);
@@ -661,7 +708,7 @@
       const textEl = document.getElementById("subStatusText");
       const badgeEl = document.getElementById("subBadgeWrap");
       if (!currentUser || !userProfile) {
-        textEl.textContent = "سجّل دخولك بحساب Google للحصول على 5 إعلانات مجانية!";
+        textEl.textContent = "سجّل دخولك للحصول على 5 إعلانات مجانية!";
         badgeEl.innerHTML = `<span class="badge badge-free">زائر</span>`;
         return;
       }
@@ -812,23 +859,6 @@
       alert("تم اتخاذ الإجراء بنجاح.");
     };
 
-    window.loginWithGoogle = async () => {
-      const loginBtn = document.getElementById("loginBtn");
-      try {
-        if (loginBtn) {
-          loginBtn.disabled = true;
-          loginBtn.textContent = "جاري التحويل لـ Google...";
-        }
-        await signInWithRedirect(auth, provider);
-      } catch (e) {
-        if (loginBtn) {
-          loginBtn.disabled = false;
-          loginBtn.textContent = "تسجيل الدخول (Google)";
-        }
-        alert(`تعذر بدء تسجيل الدخول (${e.code || "error"}): ${e.message}`);
-      }
-    };
-
     window.logoutUser = () => { signOut(auth); toggleDropdown(false); setView("home"); };
 
     window.toggleDropdown = (force, event) => {
@@ -944,3 +974,5 @@
   </script>
 </body>
 </html>
+
+انسخ الكود والصقه في index.html على GitHub ثم احفظ التعديلات، وإذا فعلت Facebook أو X في Firebase وواجهتك رسالة خطأ معينة أخبرني برمز الخطأ لأساعدك فيه.
