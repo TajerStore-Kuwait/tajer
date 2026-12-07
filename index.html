@@ -1,4 +1,6 @@
 
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -36,11 +38,11 @@
       --danger: #dc2626;
       --success: #16a34a;
 
-      /* إعدادات الخلفية الافتراضية: أسود وفضي متحرك مموج متغير بسرعة متوسطة إلى عالية */
-      --bg-colors: linear-gradient(-45deg, #090d16, #cbd5e1, #1e293b, #f1f5f9, #0f172a, #94a3b8);
+      /* اللون الأساسي الافتراضي: أسود وفضي سلس وبطيء */
+      --bg-colors: linear-gradient(-45deg, #0b0f19, #cbd5e1, #1e293b, #e2e8f0, #0f172a, #94a3b8);
       --bg-size: 400% 400%;
       --bg-anim-name: bgWaveFlow;
-      --bg-anim-duration: 5.5s;
+      --bg-anim-duration: 14s;
     }
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
@@ -70,8 +72,8 @@
     }
 
     @keyframes bgPulseWave {
-      0%, 100% { background-position: 0% 0%; filter: brightness(0.96); }
-      50% { background-position: 100% 100%; filter: brightness(1.06); }
+      0%, 100% { background-position: 0% 0%; filter: brightness(0.97); }
+      50% { background-position: 100% 100%; filter: brightness(1.05); }
     }
 
     @keyframes bgDiagonalGlide {
@@ -154,7 +156,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.14);
-      max-width: 300px;
+      max-width: 310px;
       margin-inline-start: auto;
       display: none;
       flex-direction: column;
@@ -183,14 +185,6 @@
     .badge-free { background: #e0f2fe; color: #0369a1; }
     .badge-expired { background: #fee2e2; color: #991b1b; }
 
-    .quick-nav-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 22px; background: rgba(255, 255, 255, 0.92);
-      padding: 12px 18px; border-radius: 14px; border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    }
-    .quick-nav-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
     .categories-bar {
       display: flex; gap: 10px; overflow-x: auto; padding: 10px 0 18px;
       justify-content: flex-start; scrollbar-width: none;
@@ -206,17 +200,17 @@
     .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .section-block {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
     }
 
-    /* توسيع المسافة بين الإعلانات الحديثة والإعلانات القديمة */
+    /* مسافة أوسع بين الإعلانات الحديثة والإعلانات القديمة */
     .sections-gap {
-      height: 54px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -229,14 +223,71 @@
 
     .section-header-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
+      gap: 12px; margin-bottom: 14px;
     }
     .section-title {
       font-size: 21px; font-weight: 800; margin: 0;
       display: flex; align-items: center; gap: 10px; color: #0f172a;
     }
 
-    .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    /* تقليب يمين ويسار للشاشات غير الجوال فقط */
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+      width: 100%;
+    }
+    .side-nav-btn {
+      display: none;
+    }
+
+    @media (min-width: 769px) {
+      .ads-grid.carousel-mode {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 22px;
+        padding: 4px 44px;
+        scrollbar-width: thin;
+      }
+      .ads-grid.carousel-mode .ad-card {
+        min-width: 310px;
+        max-width: 330px;
+        flex: 0 0 auto;
+      }
+      .side-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 15;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.96);
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+        transition: all 0.2s ease;
+      }
+      .side-nav-btn:hover {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .side-nav-btn.prev-btn { right: 6px; }
+      .side-nav-btn.next-btn { left: 6px; }
+    }
 
     .ad-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -297,7 +348,7 @@
     .gallery-imgs img { width: 100%; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
 
     .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #f8fafc; }
-    .empty-state { text-align: center; padding: 48px 16px; background: rgba(255, 255, 255, 0.92); border: 2px dashed #cbd5e1; border-radius: 16px; color: var(--muted); }
+    .empty-state { text-align: center; padding: 48px 16px; background: rgba(255, 255, 255, 0.92); border: 2px dashed #cbd5e1; border-radius: 16px; color: var(--muted); width: 100%; }
 
     .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
 
@@ -309,6 +360,84 @@
     }
     .bg-theme-btn.active { border-color: var(--primary); background: #f0fdfa; box-shadow: 0 4px 10px rgba(15,118,110,0.15); }
     .bg-swatch { height: 26px; border-radius: 8px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.12); }
+
+    .urgent-note-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* تحسين الجوال فقط: تصغير الشعار وتقريبه للزاوية + تصغير أزرار أضف إعلان والاشتراكات */
+    @media (max-width: 768px) {
+      header {
+        padding: 8px 10px;
+      }
+      .nav-wrap {
+        gap: 8px;
+        align-items: center;
+      }
+      .brand {
+        gap: 6px;
+      }
+      .brand-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+      .brand-logo svg {
+        width: 18px;
+        height: 18px;
+      }
+      .brand-text {
+        font-size: 20px;
+      }
+      .search-box {
+        order: 3;
+        min-width: 100%;
+        max-width: 100%;
+        margin-top: 2px;
+      }
+      .search-box input {
+        padding: 7px 11px;
+        font-size: 13px;
+      }
+      .nav-actions {
+        gap: 5px;
+      }
+      .nav-actions .btn,
+      .nav-actions .btn-primary,
+      .nav-actions .btn-accent,
+      .nav-actions .btn-outline {
+        padding: 5px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+        gap: 3px;
+      }
+      .container {
+        padding: 0 12px;
+        margin: 14px auto;
+      }
+      .section-block {
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .sections-gap {
+        height: 44px;
+      }
+      .side-nav-btn {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -334,7 +463,6 @@
       <div class="nav-actions">
         <button type="button" class="btn btn-primary" onclick="openNewAdModal()">+ أضف إعلان</button>
         <button type="button" class="btn btn-accent" onclick="openSubModal()">الاشتراكات</button>
-        <button type="button" class="btn btn-bg-picker" onclick="openBgModal()">🎨 الخلفيات</button>
 
         <div id="loginButtonsWrap">
           <button type="button" id="loginBtn" class="btn btn-outline" onclick="loginWithGoogle()">تسجيل الدخول بـ Google</button>
@@ -344,11 +472,10 @@
           <button type="button" class="btn btn-outline" id="userNameBtn" onclick="toggleDropdown(undefined, event)">حسابي ▾</button>
           <div id="accountDropdown" class="dropdown">
             <button type="button" onclick="setView('home')">🏠 الرئيسية (كل الإعلانات)</button>
-            <button type="button" onclick="setView('recent-only')">🔥 صفحة الإعلانات الحديثة</button>
-            <button type="button" onclick="setView('older-only')">📦 صفحة الإعلانات القديمة</button>
             <button type="button" onclick="setView('my-ads')">📌 إعلاناتي</button>
             <button type="button" onclick="setView('liked-ads')">❤️ الإعلانات المعجب بها</button>
-            <button type="button" onclick="openSubModal()">💎 حالة الاشتراك</button>
+            <button type="button" onclick="openRequestStatusModal()">📋 حالة طلب الاشتراك</button>
+            <button type="button" onclick="openSubModal()">💎 حالة الاشتراك والباقات</button>
             <button type="button" onclick="contactPrivateSupport()">💬 تواصل مع الدعم الفني</button>
             <button type="button" onclick="openBgModal()">🎨 أنواع الخلفيات</button>
             <button type="button" id="adminMenuBtn" style="display:none; color:#0f766e;" onclick="openAdminModal()">⚙️ لوحة الإدارة (الطلبات)</button>
@@ -370,18 +497,6 @@
       <div id="subBadgeWrap"></div>
     </div>
 
-    <div class="quick-nav-bar">
-      <div class="quick-nav-group">
-        <button type="button" id="navHomeBtn" class="btn btn-primary" onclick="setView('home')">الرئيسية</button>
-        <button type="button" id="navRecentBtn" class="btn btn-outline" onclick="setView('recent-only')">🔥 الإعلانات الحديثة</button>
-        <button type="button" id="navOlderBtn" class="btn btn-outline" onclick="setView('older-only')">📦 الإعلانات القديمة</button>
-      </div>
-      <div class="quick-nav-group">
-        <button type="button" class="btn btn-outline" onclick="contactPrivateSupport()">💬 الدعم الفني</button>
-        <button type="button" class="btn btn-bg-picker" onclick="openBgModal()">🎨 الخلفيات</button>
-      </div>
-    </div>
-
     <div id="viewHeader" class="section-block" style="display:none; margin-bottom:24px; padding:16px 24px;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
         <span id="viewTitleText" class="section-title"></span>
@@ -389,14 +504,14 @@
       </div>
     </div>
 
-    <!-- قسم الإعلانات الحديثة مع تصنيفاته الخاصة -->
+    <!-- قسم الإعلانات الحديثة مع تصنيفاته الخاصة وتقليب يمين ويسار للشاشات غير الجوال -->
     <div id="recentSection" class="section-block">
       <div class="section-header-row">
         <div class="section-title">
           <span>🔥 إعلانات حديثة (آخر 7 أيام)</span>
           <span id="recentCount" style="font-size:14px; color:var(--muted);"></span>
         </div>
-        <button type="button" class="btn btn-primary" onclick="setView('recent-only')">فتح صفحة الإعلانات الحديثة ↗</button>
+        <button type="button" class="btn btn-primary" onclick="setView('recent-only')">صفحة الإعلانات الحديثة ↗</button>
       </div>
 
       <div class="categories-bar" id="recentCategoriesBar">
@@ -410,22 +525,26 @@
         <button type="button" class="cat-btn" onclick="filterSectionCategory('recent', 'بحث عن عمل', this)">بحث عن عمل</button>
       </div>
 
-      <div id="recentAdsGrid" class="ads-grid"></div>
+      <div class="carousel-wrapper">
+        <button type="button" class="side-nav-btn prev-btn" title="السابق" onclick="slideCarousel('recentAdsGrid', 360)">›</button>
+        <div id="recentAdsGrid" class="ads-grid carousel-mode"></div>
+        <button type="button" class="side-nav-btn next-btn" title="التالي" onclick="slideCarousel('recentAdsGrid', -360)">‹</button>
+      </div>
     </div>
 
-    <!-- مسافة فاصلة واسعة بين الإعلانات الحديثة والقديمة -->
+    <!-- مسافة أوسع بين الإعلانات الحديثة والإعلانات القديمة -->
     <div id="betweenSectionsSpacer" class="sections-gap">
       <div class="sections-divider"></div>
     </div>
 
-    <!-- قسم الإعلانات القديمة مع تصنيفاته الخاصة -->
+    <!-- قسم الإعلانات القديمة مع تصنيفاته الخاصة وتقليب يمين ويسار للشاشات غير الجوال -->
     <div id="olderSection" class="section-block">
       <div class="section-header-row">
         <div class="section-title">
           <span>📦 إعلانات سابقة / قديمة (أكثر من 7 أيام)</span>
           <span id="olderCount" style="font-size:14px; color:var(--muted);"></span>
         </div>
-        <button type="button" class="btn btn-outline" onclick="setView('older-only')">فتح صفحة الإعلانات القديمة ↗</button>
+        <button type="button" class="btn btn-outline" onclick="setView('older-only')">صفحة الإعلانات القديمة ↗</button>
       </div>
 
       <div class="categories-bar" id="olderCategoriesBar">
@@ -439,12 +558,37 @@
         <button type="button" class="cat-btn" onclick="filterSectionCategory('older', 'بحث عن عمل', this)">بحث عن عمل</button>
       </div>
 
-      <div id="olderAdsGrid" class="ads-grid"></div>
+      <div class="carousel-wrapper">
+        <button type="button" class="side-nav-btn prev-btn" title="السابق" onclick="slideCarousel('olderAdsGrid', 360)">›</button>
+        <div id="olderAdsGrid" class="ads-grid carousel-mode"></div>
+        <button type="button" class="side-nav-btn next-btn" title="التالي" onclick="slideCarousel('olderAdsGrid', -360)">‹</button>
+      </div>
     </div>
 
     <!-- عرض العروض المخصصة (إعلاناتي / المعجب بها) -->
     <div id="filteredSection" class="section-block" style="display:none;">
       <div id="filteredAdsGrid" class="ads-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: حالة طلب الاشتراك -->
+  <div id="requestStatusModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📋 حالة طلب الاشتراك</h3>
+        <button type="button" class="close-modal" onclick="closeModal('requestStatusModal')">×</button>
+      </div>
+
+      <div class="urgent-note-box">
+        <span>⚡ ملاحظة: إذا تبي اشتراكك أسرع تواصل مع 52523284</span>
+        <button type="button" class="btn btn-wamd" style="padding:5px 10px; font-size:12px;" onclick="contactPrivateSupport()">واتساب سريع</button>
+      </div>
+
+      <div id="requestStatusBody" class="instruction-box">
+        جاري جلب حالة طلبك...
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('requestStatusModal')">إغلاق</button>
     </div>
   </div>
 
@@ -460,7 +604,7 @@
         <label>اختر لون الخلفية:</label>
         <div class="bg-themes-grid" id="bgThemesGrid">
           <button type="button" class="bg-theme-btn active" data-theme="black-silver" onclick="selectBgTheme('black-silver', this)">
-            <div class="bg-swatch" style="background: linear-gradient(135deg, #090d16, #cbd5e1, #1e293b);"></div>
+            <div class="bg-swatch" style="background: linear-gradient(135deg, #0b0f19, #cbd5e1, #1e293b);"></div>
             أسود وفضي (الأساسي)
           </button>
           <button type="button" class="bg-theme-btn" data-theme="light-blue-wave" onclick="selectBgTheme('light-blue-wave', this)">
@@ -509,9 +653,9 @@
       <div class="form-group">
         <label>سرعة التغير:</label>
         <select id="bgSpeedSelect" onchange="applyBackgroundSettings()">
-          <option value="13s">بطيء</option>
+          <option value="14s" selected>بطيء (الافتراضي)</option>
           <option value="8.5s">متوسط</option>
-          <option value="5.5s" selected>متوسط إلى عالي (الافتراضي)</option>
+          <option value="5.5s">متوسط إلى عالي</option>
           <option value="2.8s">عالي جداً (سريع)</option>
         </select>
       </div>
@@ -708,7 +852,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, where, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAKrh8lqFa6gnXTQiUq7wbnSh62D8F3YFs",
@@ -726,7 +870,7 @@
     const PRIVATE_PHONE = "96552523284";
 
     const BG_THEMES = {
-      "black-silver": "linear-gradient(-45deg, #090d16, #cbd5e1, #1e293b, #f1f5f9, #0f172a, #94a3b8)",
+      "black-silver": "linear-gradient(-45deg, #0b0f19, #cbd5e1, #1e293b, #e2e8f0, #0f172a, #94a3b8)",
       "light-blue-wave": "linear-gradient(-45deg, #bae6fd, #38bdf8, #e0f2fe, #7dd3fc, #0284c7, #f0f9ff)",
       "gold": "linear-gradient(-45deg, #f59e0b, #fef08a, #d97706, #fde047, #b45309, #fef9c3)",
       "red": "linear-gradient(-45deg, #dc2626, #7f1d1d, #ef4444, #991b1b, #f87171, #450a0a)",
@@ -740,7 +884,7 @@
 
     function applyBackgroundSettings() {
       const motionVal = document.getElementById("bgMotionSelect")?.value || localStorage.getItem("tajer_bg_motion") || "bgWaveFlow";
-      const speedVal = document.getElementById("bgSpeedSelect")?.value || localStorage.getItem("tajer_bg_speed") || "5.5s";
+      const speedVal = document.getElementById("bgSpeedSelect")?.value || localStorage.getItem("tajer_bg_speed") || "14s";
 
       localStorage.setItem("tajer_bg_theme", selectedBgTheme);
       localStorage.setItem("tajer_bg_motion", motionVal);
@@ -771,10 +915,9 @@
 
     window.applyBackgroundSettings = applyBackgroundSettings;
 
-    // تطبيق الإعدادات المحفوظة أو الافتراضية فوراً عند التحميل
     window.addEventListener("DOMContentLoaded", () => {
       const savedMotion = localStorage.getItem("tajer_bg_motion") || "bgWaveFlow";
-      const savedSpeed = localStorage.getItem("tajer_bg_speed") || "5.5s";
+      const savedSpeed = localStorage.getItem("tajer_bg_speed") || "14s";
       const motionEl = document.getElementById("bgMotionSelect");
       const speedEl = document.getElementById("bgSpeedSelect");
       if (motionEl) motionEl.value = savedMotion;
@@ -791,11 +934,18 @@
 
     let currentUser = null;
     let userProfile = null;
+    let latestUserRequest = null;
     let allAds = [];
     let currentView = "home"; // home | recent-only | older-only | my-ads | liked-ads
     let recentCategory = "الكل";
     let olderCategory = "الكل";
     let selectedPlan = { name: "شهري", price: "1.50 د.ك", days: 30 };
+
+    window.slideCarousel = (gridId, delta) => {
+      const el = document.getElementById(gridId);
+      if (!el) return;
+      el.scrollBy({ left: delta, behavior: "smooth" });
+    };
 
     window.copyIban = async () => {
       const iban = document.getElementById("ibanText")?.textContent.trim();
@@ -840,11 +990,72 @@
     window.contactPrivateSupport = () => {
       toggleDropdown(false);
       closeModal('subModal');
+      closeModal('requestStatusModal');
       window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود التواصل بخصوص الدعم الفني.`, '_blank');
     };
 
     window.contactWamdModal = () => {
       window.open(`https://wa.me/${PRIVATE_PHONE}?text=مرحباً، أود الاشتراك في باقة ${selectedPlan.name} (${selectedPlan.price}) عبر خدمة ومض.`, '_blank');
+    };
+
+    function listenLatestUserRequest(uid) {
+      const q = query(collection(db, "subscription_requests"), where("uid", "==", uid));
+      onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          latestUserRequest = null;
+        } else {
+          const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          latestUserRequest = docs[0];
+        }
+        renderRequestStatusBox();
+      }, (err) => {
+        console.error("User request listener error:", err);
+      });
+    }
+
+    function renderRequestStatusBox() {
+      const box = document.getElementById("requestStatusBody");
+      if (!box) return;
+      if (!currentUser) {
+        box.innerHTML = `<div style="color:#64748b;">يرجى تسجيل الدخول أولاً لعرض حالة طلب اشتراكك.</div>`;
+        return;
+      }
+      if (!latestUserRequest) {
+        box.innerHTML = `<div style="color:#475569;">لا يوجد لديك أي طلب اشتراك مسجل حالياً.</div>`;
+        return;
+      }
+
+      let statusLabel = "قيد المراجعة";
+      let statusBadge = `<span class="badge badge-pending">قيد المراجعة ⏳</span>`;
+      if (latestUserRequest.status === "approved") {
+        statusLabel = "مقبول";
+        statusBadge = `<span class="badge badge-active">مقبول ✓</span>`;
+      } else if (latestUserRequest.status === "rejected") {
+        statusLabel = "مرفوض";
+        statusBadge = `<span class="badge badge-expired">مرفوض ✕</span>`;
+      }
+
+      const dateText = latestUserRequest.createdAt
+        ? new Date(latestUserRequest.createdAt).toLocaleString("ar-KW")
+        : "";
+
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <strong>حالة الطلب:</strong>
+          ${statusBadge}
+        </div>
+        <div style="margin-bottom:6px;"><strong>النتيجة:</strong> ${statusLabel}</div>
+        <div style="margin-bottom:6px;"><strong>الباقة:</strong> ${latestUserRequest.planName || "-"} (${latestUserRequest.planPrice || "-"})</div>
+        <div style="margin-bottom:6px;"><strong>رقم المرجع:</strong> <code>${latestUserRequest.txNumber || "-"}</code></div>
+        ${dateText ? `<div style="font-size:12px; color:#64748b;">تاريخ الطلب: ${dateText}</div>` : ""}
+      `;
+    }
+
+    window.openRequestStatusModal = () => {
+      toggleDropdown(false);
+      renderRequestStatusBox();
+      document.getElementById("requestStatusModal").classList.add("show");
     };
 
     getRedirectResult(auth)
@@ -874,9 +1085,11 @@
         document.getElementById("adminMenuBtn").style.display = isAdmin ? "block" : "none";
 
         await loadOrCreateUserProfile(user, isAdmin);
+        listenLatestUserRequest(user.uid);
         if (isAdmin) listenAdminRequests();
       } else {
         userProfile = null;
+        latestUserRequest = null;
         document.getElementById("loginButtonsWrap").style.display = "inline-block";
         document.getElementById("accountMenuWrap").style.display = "none";
         toggleDropdown(false);
@@ -1077,7 +1290,7 @@
               <div><strong>المستخدم:</strong> ${r.userName} (${r.userEmail})</div>
               <div><strong>الباقة:</strong> ${r.planName} (${r.planPrice})</div>
               <div><strong>رقم المرجع المدخل:</strong> <code>${r.txNumber}</code></div>
-              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ بانتظار التحقق'}</div>
+              <div><strong>الحالة:</strong> ${r.status === 'approved' ? '✅ مقبول' : r.status === 'rejected' ? '❌ مرفوض' : '⏳ قيد المراجعة'}</div>
               ${r.status === 'pending' ? `
                 <div style="margin-top:10px; display:flex; gap:8px;">
                   <button type="button" class="btn btn-success" onclick="handleRequest('${d.id}', '${r.uid}', '${r.planName}', ${r.planDays}, 'approved')">قبول وتفعيل</button>
@@ -1121,31 +1334,9 @@
       }
     });
 
-    function syncQuickNavButtons() {
-      const homeBtn = document.getElementById("navHomeBtn");
-      const recentBtn = document.getElementById("navRecentBtn");
-      const olderBtn = document.getElementById("navOlderBtn");
-      [homeBtn, recentBtn, olderBtn].forEach((b) => {
-        if (!b) return;
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-outline");
-      });
-      if (currentView === "recent-only" && recentBtn) {
-        recentBtn.classList.remove("btn-outline");
-        recentBtn.classList.add("btn-primary");
-      } else if (currentView === "older-only" && olderBtn) {
-        olderBtn.classList.remove("btn-outline");
-        olderBtn.classList.add("btn-primary");
-      } else if (homeBtn) {
-        homeBtn.classList.remove("btn-outline");
-        homeBtn.classList.add("btn-primary");
-      }
-    }
-
     window.setView = (view) => {
       currentView = view;
       toggleDropdown(false);
-      syncQuickNavButtons();
       renderAds();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -1166,7 +1357,6 @@
     window.openDetailsModal = (adId) => { const ad = allAds.find(a => a.id === adId); if (!ad) return; document.getElementById("detailsTitle").textContent = ad.title || "تفاصيل الإعلان"; document.getElementById("detailsContent").textContent = ad.description || ""; document.getElementById("detailsModal").classList.add("show"); };
 
     window.renderAds = () => {
-      syncQuickNavButtons();
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       const searched = allAds.filter(ad => {
         return !term || (ad.title || "").toLowerCase().includes(term) || (ad.description || "").toLowerCase().includes(term);
@@ -1180,6 +1370,8 @@
       const spacerEl = document.getElementById("betweenSectionsSpacer");
       const filteredSec = document.getElementById("filteredSection");
       const viewHeader = document.getElementById("viewHeader");
+      const recentGrid = document.getElementById("recentAdsGrid");
+      const olderGrid = document.getElementById("olderAdsGrid");
 
       const baseRecent = searched.filter(a => (now - (a.createdAt || now)) <= sevenDaysMs);
       const baseOlder = searched.filter(a => (now - (a.createdAt || now)) > sevenDaysMs);
@@ -1193,11 +1385,13 @@
         olderSec.style.display = "block";
         spacerEl.style.display = "flex";
         filteredSec.style.display = "none";
+        recentGrid.classList.add("carousel-mode");
+        olderGrid.classList.add("carousel-mode");
 
         document.getElementById("recentCount").textContent = `(${recentAds.length})`;
         document.getElementById("olderCount").textContent = `(${olderAds.length})`;
-        document.getElementById("recentAdsGrid").innerHTML = recentAds.length ? recentAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات حديثة ضمن هذا التصنيف.</div>`;
-        document.getElementById("olderAdsGrid").innerHTML = olderAds.length ? olderAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات قديمة ضمن هذا التصنيف.</div>`;
+        recentGrid.innerHTML = recentAds.length ? recentAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات حديثة ضمن هذا التصنيف.</div>`;
+        olderGrid.innerHTML = olderAds.length ? olderAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات قديمة ضمن هذا التصنيف.</div>`;
       } else if (currentView === "recent-only") {
         viewHeader.style.display = "block";
         document.getElementById("viewTitleText").textContent = "🔥 صفحة الإعلانات الحديثة المخصصة";
@@ -1205,9 +1399,10 @@
         olderSec.style.display = "none";
         spacerEl.style.display = "none";
         filteredSec.style.display = "none";
+        recentGrid.classList.remove("carousel-mode");
 
         document.getElementById("recentCount").textContent = `(${recentAds.length})`;
-        document.getElementById("recentAdsGrid").innerHTML = recentAds.length ? recentAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات حديثة حالياً.</div>`;
+        recentGrid.innerHTML = recentAds.length ? recentAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات حديثة حالياً.</div>`;
       } else if (currentView === "older-only") {
         viewHeader.style.display = "block";
         document.getElementById("viewTitleText").textContent = "📦 صفحة الإعلانات القديمة المخصصة";
@@ -1215,9 +1410,10 @@
         olderSec.style.display = "block";
         spacerEl.style.display = "none";
         filteredSec.style.display = "none";
+        olderGrid.classList.remove("carousel-mode");
 
         document.getElementById("olderCount").textContent = `(${olderAds.length})`;
-        document.getElementById("olderAdsGrid").innerHTML = olderAds.length ? olderAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات قديمة حالياً.</div>`;
+        olderGrid.innerHTML = olderAds.length ? olderAds.map(buildAdCard).join("") : `<div class="empty-state">لا توجد إعلانات قديمة حالياً.</div>`;
       } else {
         viewHeader.style.display = "block";
         recentSec.style.display = "none";
@@ -1290,4 +1486,7 @@
   </script>
 </body>
 </html>
+
+
+
 
