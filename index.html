@@ -436,7 +436,13 @@
         </div>
         <p style="margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.7;">
           1. اختر الباقة (<span id="selectedPlanLabelBank" style="font-weight: bold; color: var(--primary);">شهري - 1.50 د.ك</span>).<br>
-          2. قم بالتحويل البنكي.<br>
+          2. قم بالتحويل البنكي إلى البيانات التالية:<br>
+          <strong>الاسم:</strong> ABDELAZIEM NADER ABDELAZIEM ABDALLA<br>
+          <strong>رقم الحساب:</strong> 2037441589<br>
+          <strong>آيبان (IBAN):</strong> <code id="ibanText" style="background:#fff; padding:2px 6px; border-radius:6px; border:1px solid #cbd5e1;">KW12 NBOK 0000 0000 0000 2037 4415 89</code>
+          <button type="button" class="btn btn-outline" style="padding: 3px 9px; font-size: 12px; margin-right: 6px;" onclick="copyIban()">نسخ IBAN</button><br>
+          <strong>سويفت (SWIFT):</strong> NBOKKWKW<br>
+          <strong>عنوان البنك:</strong> ABDULLAH AL-AHMAD STREET, SHARQ<br>
           3. أدخل رقم مرجع العملية أدناه ليتم التحقق منه وتفعيل اشتراكك.
         </p>
       </div>
@@ -521,6 +527,17 @@
     let currentView = "home";
     let currentCategory = "الكل";
     let selectedPlan = { name: "شهري", price: "1.50 د.ك", days: 30 };
+
+    window.copyIban = async () => {
+      const iban = document.getElementById("ibanText")?.textContent.trim();
+      if (!iban) return;
+      try {
+        await navigator.clipboard.writeText(iban);
+        alert("تم نسخ رقم الآيبان (IBAN) بنجاح!");
+      } catch {
+        alert("تعذر النسخ تلقائياً، انسخه يدوياً: " + iban);
+      }
+    };
 
     window.validateImagesLimit = (input) => {
       if (input.files && input.files.length > MAX_IMAGES_PER_AD) {
